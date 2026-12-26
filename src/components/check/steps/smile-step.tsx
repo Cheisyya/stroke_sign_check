@@ -13,6 +13,7 @@ import { useLandmarker } from "@/hooks/use-landmarker";
 import { useSingleFlight } from "@/hooks/use-single-flight";
 import { useTimedRecording } from "@/hooks/use-timed-recording";
 import { currentMouthMovement, evaluateSmile, SMILE_PHASES } from "@/lib/stroke/face-metrics";
+import { isMostlyStraight, type HeadPose } from "@/lib/stroke/head-pose";
 import type { Thresholds } from "@/lib/stroke/thresholds";
 import type { FaceFrame, SmileResult } from "@/lib/stroke/types";
 import { clearLandmarks, drawFace } from "@/lib/vision/draw-landmarks";
@@ -40,6 +41,7 @@ export function SmileStep({ stream, thresholds, onComplete }: SmileStepProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<FaceFrame[]>([]);
+  const headPosesRef = useRef<(HeadPose | null)[]>([]);
   const faceStatus = useLandmarker("face");
   const detection = useSingleFlight();
   const [movement, setMovement] = useState<ReturnType<typeof currentMouthMovement>>(null);
@@ -53,6 +55,7 @@ export function SmileStep({ stream, thresholds, onComplete }: SmileStepProps) {
       detection.run(async () => {
         const reading = await detectFace(video, elapsed);
         if (reading.frame) framesRef.current.push(reading.frame);
+        headPosesRef.current.push(reading.headPose);
         setMovement(reading.frame && currentMouthMovement(framesRef.current));
         await drawFace(canvasRef.current, video, reading.landmarks);
       });
@@ -60,12 +63,17 @@ export function SmileStep({ stream, thresholds, onComplete }: SmileStepProps) {
     onFinish: async () => {
       await detection.flush();
       clearLandmarks(canvasRef.current);
-      setResult(evaluateSmile(framesRef.current, thresholds));
+      setResult(
+        isMostlyStraight(headPosesRef.current)
+          ? evaluateSmile(framesRef.current, thresholds)
+          : { status: "inconclusive", note: "Kepala tidak lurus atau wajah tidak terlihat. Ulangi sambil menatap kamera." },
+      );
     },
   });
 
   const startRecording = () => {
     framesRef.current = [];
+    headPosesRef.current = [];
     setMovement(null);
     setResult(null);
     recording.start();

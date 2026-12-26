@@ -1,4 +1,5 @@
 const MAX_HEAD_ANGLE_DEG = 10;
+const MIN_STRAIGHT_SHARE = 0.8;
 
 export interface HeadPose {
   yaw: number;
@@ -24,4 +25,10 @@ export function headPoseFromMatrix(data: ArrayLike<number>): HeadPose {
 
 export function isHeadStraight(pose: HeadPose, limit = MAX_HEAD_ANGLE_DEG) {
   return Math.abs(pose.yaw) <= limit && Math.abs(pose.pitch) <= limit && Math.abs(pose.roll) <= limit;
+}
+
+/** Kepala lurus di sebagian besar rekaman. Null berarti wajah tidak terbaca di frame itu. */
+export function isMostlyStraight(poses: (HeadPose | null)[]) {
+  const straight = poses.filter((pose) => pose !== null && isHeadStraight(pose)).length;
+  return poses.length > 0 && straight / poses.length >= MIN_STRAIGHT_SHARE;
 }

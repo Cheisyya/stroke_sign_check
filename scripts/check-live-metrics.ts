@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { armDrops, evaluateArms } from "../src/lib/stroke/arm-metrics";
 import { currentMouthMovement, TRACKED_FACE_POINTS } from "../src/lib/stroke/face-metrics";
+import { isMostlyStraight } from "../src/lib/stroke/head-pose";
 import { DEFAULT_THRESHOLDS } from "../src/lib/stroke/thresholds";
 import type { ArmSide, FaceFrame, PoseFrame } from "../src/lib/stroke/types";
 
@@ -42,5 +43,15 @@ assert.equal(currentMouthMovement([face(4000, 10)]), null);
 const movement = currentMouthMovement([face(0, 0), face(1000, 0), face(4000, 10)])!;
 near(movement.left, 0.1);
 near(movement.right, 0);
+
+// Minimal 80% rekaman harus menghadap kamera.
+const poseList = (straight: number, turned: number) => [
+  ...Array.from({ length: straight }, () => ({ yaw: 3, pitch: 0, roll: 0 })),
+  ...Array.from({ length: turned }, () => ({ yaw: 20, pitch: 0, roll: 0 })),
+];
+assert.equal(isMostlyStraight(poseList(8, 2)), true);
+assert.equal(isMostlyStraight(poseList(7, 3)), false);
+assert.equal(isMostlyStraight([...poseList(7, 0), null, null, null]), false);
+assert.equal(isMostlyStraight([]), false);
 
 console.log("ok");
