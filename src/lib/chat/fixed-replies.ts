@@ -29,14 +29,9 @@ export const VOICE_CLIPS = {
   diagnosis: FIXED_REPLIES.diagnosis,
   emergency: FIXED_REPLIES.emergency,
   notHeard: FIXED_REPLIES.notHeard,
-  filler1: "Oke, saya cek dulu sebentar ya.",
-  filler2: "Baik, saya carikan sumbernya dulu.",
-  filler3: "Sebentar, saya lihat materinya dulu ya.",
 } as const;
 
 export type VoiceClipId = keyof typeof VOICE_CLIPS;
-
-export const FILLER_CLIPS: VoiceClipId[] = ["filler1", "filler2", "filler3"];
 
 /** Mencocokkan jawaban tetap dari server dengan rekamannya. */
 export function clipForReply(text: string): VoiceClipId {

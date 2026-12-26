@@ -25,6 +25,8 @@ export interface ChatTurn {
  */
 const REQUEST_TIMEOUT_MS = 15_000;
 const PRIMARY_TIMEOUT_MS = 10_000;
+/** Penyaring topik kadang macet; lewat batas ini saringan kata kunci dipakai. */
+const TOPIC_TIMEOUT_MS = 3_000;
 
 let client: GoogleGenAI | null = null;
 
@@ -100,6 +102,7 @@ export async function classifyTopic(history: ChatTurn[]): Promise<TopicLabel> {
         required: ["label"],
       },
       temperature: 0,
+      abortSignal: AbortSignal.timeout(TOPIC_TIMEOUT_MS),
     },
   });
 

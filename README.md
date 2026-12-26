@@ -75,7 +75,7 @@ npm run data:voice        # membuat rekaman kalimat tetap mode suara (butuh GEMI
 npm run portal:totp       # membuat secret verifikasi dua langkah mode lokal
 ```
 
-Bila rekaman kalimat tetap belum dibuat, mode suara membacakan kalimat yang sama dengan suara bawaan browser.
+Bila rekaman kalimat tetap belum dibuat, mode suara hanya menampilkan teksnya.
 
 Untuk `data:faskes`, unduh berkas *points* dan *polygons* GeoJSON dari
 [Health Facilities of Indonesia (HOT)](https://data.humdata.org/dataset/hotosm_idn_health_facilities),

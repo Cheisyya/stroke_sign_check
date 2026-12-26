@@ -10,9 +10,9 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { VOICE_CLIPS } from "../src/lib/chat/fixed-replies";
+import { VOICE_LANGUAGE, VOICE_NAME } from "../src/lib/chat/voice-config";
 
 const MODEL = "gemini-3.8-flash-lite-tts";
-const VOICE = "Kore";
 const SAMPLE_RATE = 24000;
 const OUTPUT_DIR = path.join(process.cwd(), "public", "audio");
 
@@ -61,7 +61,7 @@ async function main() {
       model: MODEL,
       input: text,
       response_format: { type: "audio" },
-      generation_config: { speech_config: [{ language: "id-ID", voice: VOICE }] },
+      generation_config: { speech_config: [{ language: VOICE_LANGUAGE, voice: VOICE_NAME }] },
     });
     const audio = interaction.output_audio;
     if (!audio?.data) throw new Error(`Audio kosong untuk ${id}`);

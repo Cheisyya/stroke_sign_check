@@ -69,7 +69,7 @@ export function VoicePanel({ onUseText }: VoicePanelProps) {
         </button>
         <div>
           <p className="text-subtitle font-semibold text-ink">
-            {STATUS_TITLE[voice.status]}
+            {voice.isSearching ? "Mencari materi…" : STATUS_TITLE[voice.status]}
           </p>
           <p className="mt-2 text-muted">
             {isActive && voice.endsAt ? (
@@ -101,7 +101,7 @@ export function VoicePanel({ onUseText }: VoicePanelProps) {
       )}
 
       {voice.entries.length > 0 && (
-        <ul className="space-y-6 border-t border-line pt-6" aria-live="polite">
+        <ul className="space-y-6 border-t border-line pt-6" aria-live="polite" aria-relevant="additions">
           {voice.entries.map((entry) => (
             <ChatMessage key={entry.id} entry={entry} />
           ))}

@@ -1,6 +1,9 @@
 import { Behavior, Modality, type FunctionDeclaration, type LiveConnectConfig } from "@google/genai";
 
 export const LIVE_MODEL = "gemini-3.8-live";
+/** Dipakai Gemini Live dan rekaman kalimat tetap supaya suaranya sama. */
+export const VOICE_NAME = "Kore";
+export const VOICE_LANGUAGE = "id-ID";
 export const SEARCH_TOOL_NAME = "cari_materi_stroke";
 /** Satu percakapan suara dibatasi 5 menit untuk menghemat kuota. */
 export const VOICE_SESSION_LIMIT_MS = 5 * 60 * 1000;
@@ -32,6 +35,10 @@ export const LIVE_CONFIG: LiveConnectConfig = {
   responseModalities: [Modality.AUDIO],
   systemInstruction: VOICE_INSTRUCTION,
   tools: [{ functionDeclarations: [SEARCH_TOOL] }],
-  inputAudioTranscription: {},
+  speechConfig: {
+    languageCode: VOICE_LANGUAGE,
+    voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE_NAME } },
+  },
+  inputAudioTranscription: { languageCodes: [VOICE_LANGUAGE] },
   outputAudioTranscription: {},
 };

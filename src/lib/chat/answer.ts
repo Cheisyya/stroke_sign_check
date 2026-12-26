@@ -35,6 +35,11 @@ function guessTopic(text: string): TopicLabel {
   return "di_luar_topik";
 }
 
+async function detectTopic(recent: ChatTurn[], searchQuery: string): Promise<TopicLabel> {
+  if (!getGemini()) return guessTopic(searchQuery);
+  return classifyTopic(recent).catch(() => guessTopic(searchQuery));
+}
+
 /**
  * Server memeriksa tanda sumber dan hanya memasang tautan dari data tim.
  * Jawaban tanpa sumber yang sah ditolak.
@@ -89,14 +94,7 @@ export async function screenQuestion(history: ChatTurn[]): Promise<ScreenResult>
     .filter((turn) => turn.role === "user")
     .map((turn) => turn.text)
     .join(" ");
-  const retrieval = await searchKnowledge(searchQuery);
-
-  let topic: TopicLabel;
-  try {
-    topic = getGemini() ? await classifyTopic(recent) : guessTopic(searchQuery);
-  } catch {
-    topic = guessTopic(searchQuery);
-  }
+  const [retrieval, topic] = await Promise.all([searchKnowledge(searchQuery), detectTopic(recent, searchQuery)]);
 
   if (topic === "di_luar_topik") return { passed: false, reply: fixed(FIXED_REPLIES.offTopic) };
   if (topic === "diagnosis_obat") return { passed: false, reply: fixed(FIXED_REPLIES.diagnosis) };

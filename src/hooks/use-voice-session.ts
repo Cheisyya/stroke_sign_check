@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GoogleGenAI, type FunctionCall, type LiveServerMessage, type Session } from "@google/genai";
 import type { ChatEntry } from "@/components/chat/chat-message";
-import { playClip, stopClip } from "@/lib/audio/clip-player";
+import { isClipPlaying, playClip, stopClip } from "@/lib/audio/clip-player";
 import { startMicrophoneStream } from "@/lib/audio/microphone-stream";
 import { floatToPcm16Base64, pcm16Base64ToFloat } from "@/lib/audio/pcm";
 import { PcmPlayer } from "@/lib/audio/pcm-player";
 import { isEmergencyMessage } from "@/lib/chat/emergency-filter";
-import { clipForReply, FILLER_CLIPS, FIXED_REPLIES } from "@/lib/chat/fixed-replies";
+import { clipForReply, FIXED_REPLIES } from "@/lib/chat/fixed-replies";
 import type { ChatReply, ChatSource } from "@/lib/chat/types";
 import { LIVE_CONFIG, LIVE_MODEL, SEARCH_TOOL_NAME, VOICE_SESSION_LIMIT_MS } from "@/lib/chat/voice-config";
 
@@ -20,6 +20,7 @@ type MateriResponse =
 interface Turn {
   userText: string;
   userCommitted: boolean;
+  answerId: string;
   answerText: string;
   searched: boolean;
   /** true setelah materi lolos saringan; hanya saat itu suara Gemini boleh diputar. */
@@ -31,6 +32,7 @@ interface Turn {
 const newTurn = (): Turn => ({
   userText: "",
   userCommitted: false,
+  answerId: "",
   answerText: "",
   searched: false,
   approved: false,
@@ -45,6 +47,7 @@ export function useVoiceSession() {
   const [error, setError] = useState<string | null>(null);
   const [entries, setEntries] = useState<ChatEntry[]>([]);
   const [liveText, setLiveText] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
   const [emergency, setEmergency] = useState(false);
   const [endsAt, setEndsAt] = useState<number | null>(null);
 
@@ -56,12 +59,23 @@ export function useVoiceSession() {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const turnRef = useRef<Turn>(newTurn());
   const entriesRef = useRef<ChatEntry[]>([]);
-  const fillerIndexRef = useRef(0);
+  const searchRef = useRef<AbortController | null>(null);
 
-  const addEntry = useCallback((entry: Omit<ChatEntry, "id">) => {
-    const next = { ...entry, id: crypto.randomUUID() };
-    entriesRef.current = [...entriesRef.current, next];
+  /** Menambah pesan, atau memperbarui pesan ber-id sama saat jawabannya masih berjalan. */
+  const saveEntry = useCallback((entry: ChatEntry) => {
+    entriesRef.current = [...entriesRef.current.filter(({ id }) => id !== entry.id), entry];
     setEntries(entriesRef.current);
+  }, []);
+
+  const addEntry = useCallback(
+    (entry: Omit<ChatEntry, "id">) => saveEntry({ ...entry, id: crypto.randomUUID() }),
+    [saveEntry],
+  );
+
+  const cancelSearch = useCallback(() => {
+    searchRef.current?.abort();
+    searchRef.current = null;
+    setIsSearching(false);
   }, []);
 
   /** Ucapan pengguna dicatat lebih dulu supaya urutan transkrip tetap benar. */
@@ -76,6 +90,7 @@ export function useVoiceSession() {
   const stop = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     listeningRef.current = false;
+    cancelSearch();
     stopMicRef.current?.();
     stopMicRef.current = null;
     sessionRef.current?.close();
@@ -86,16 +101,18 @@ export function useVoiceSession() {
     setEndsAt(null);
     setLiveText("");
     setStatus((current) => (current === "error" ? current : "idle"));
-  }, []);
+  }, [cancelSearch]);
 
   useEffect(() => stop, [stop]);
 
   const handleSearch = useCallback(
     async (call: FunctionCall) => {
       const turn = turnRef.current;
+      const search = new AbortController();
+      searchRef.current = search;
       turn.searched = true;
+      setIsSearching(true);
       commitUserText();
-      void playClip(FILLER_CLIPS[fillerIndexRef.current++ % FILLER_CLIPS.length]);
 
       const question = String(call.args?.pertanyaan ?? "") || turn.userText;
       const history = entriesRef.current
@@ -108,15 +125,19 @@ export function useVoiceSession() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question: question || "stroke", history }),
+          signal: search.signal,
         });
         result = await response.json();
         if (!response.ok) throw new Error();
       } catch {
+        if (search.signal.aborted) return;
         result = { passed: false, reply: { kind: "fixed", text: FIXED_REPLIES.noSource, sources: [] } };
       }
+      setIsSearching(false);
 
       if (result.passed) {
         turn.approved = true;
+        turn.answerId = crypto.randomUUID();
         turn.sources = result.sources;
         sessionRef.current?.sendToolResponse({
           functionResponses: [{ id: call.id, name: call.name, response: { status: "ok", materi: result.materials } }],
@@ -145,6 +166,9 @@ export function useVoiceSession() {
         if (call.name === SEARCH_TOOL_NAME) void handleSearch(call);
       }
 
+      // Pengguna bicara lagi sebelum pencarian selesai, jadi hasilnya tidak dibutuhkan.
+      if (message.toolCallCancellation) cancelSearch();
+
       if (content?.inputTranscription?.text) {
         turn.userText += content.inputTranscription.text;
         setLiveText(turn.userText);
@@ -154,13 +178,14 @@ export function useVoiceSession() {
 
       if (content?.outputTranscription?.text && turn.approved) {
         turn.answerText += content.outputTranscription.text;
+        const text = turn.answerText.trim();
+        if (text) saveEntry({ id: turn.answerId, role: "assistant", kind: "answer", text, sources: turn.sources });
       }
 
       for (const part of content?.modelTurn?.parts ?? []) {
         const audio = part.inlineData?.data;
         if (!audio) continue;
         if (turn.approved) {
-          stopClip();
           playerRef.current?.enqueue(pcm16Base64ToFloat(audio));
         } else if (!turn.searched) {
           // Penjaga: Gemini menjawab tanpa mencari materi, suaranya dibuang.
@@ -172,9 +197,7 @@ export function useVoiceSession() {
 
       if (content?.turnComplete) {
         commitUserText();
-        if (turn.approved && turn.answerText.trim()) {
-          addEntry({ role: "assistant", kind: "answer", text: turn.answerText.trim(), sources: turn.sources });
-        } else if (turn.spokeWithoutSearch && !turn.searched) {
+        if (turn.spokeWithoutSearch && !turn.searched) {
           void playClip("notHeard");
           addEntry({ role: "assistant", kind: "fixed", text: FIXED_REPLIES.notHeard });
         }
@@ -182,7 +205,7 @@ export function useVoiceSession() {
         setLiveText("");
       }
     },
-    [addEntry, commitUserText, handleSearch],
+    [addEntry, cancelSearch, commitUserText, handleSearch, saveEntry],
   );
 
   const start = useCallback(async () => {
@@ -214,7 +237,8 @@ export function useVoiceSession() {
       sessionRef.current = session;
 
       stopMicRef.current = await startMicrophoneStream((samples) => {
-        if (!listeningRef.current) return;
+        // Rekaman kalimat tetap tidak boleh ikut terdengar sebagai ucapan pengguna.
+        if (!listeningRef.current || isClipPlaying()) return;
         sessionRef.current?.sendRealtimeInput({
           audio: { data: floatToPcm16Base64(samples), mimeType: "audio/pcm;rate=16000" },
         });
@@ -237,5 +261,5 @@ export function useVoiceSession() {
     }
   }, [addEntry, handleMessage, stop]);
 
-  return { status, error, entries, liveText, emergency, endsAt, start, stop };
+  return { status, error, entries, liveText, isSearching, emergency, endsAt, start, stop };
 }
