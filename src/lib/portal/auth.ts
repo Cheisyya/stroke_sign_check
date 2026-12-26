@@ -11,6 +11,7 @@ import {
   verifySession,
 } from "@/lib/portal/session-token";
 import { verifyTotpCode } from "@/lib/portal/totp";
+import { createRateLimiter } from "@/lib/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 interface PortalSession {
@@ -26,6 +27,11 @@ type SignInResult =
 
 const INVALID_LOGIN = "Email atau kata sandi salah.";
 const INVALID_CODE = "Kode verifikasi salah atau sudah kedaluwarsa.";
+const TOO_MANY_ATTEMPTS = "Terlalu banyak percobaan. Coba lagi dalam 15 menit.";
+/** Dihitung per akun, bukan per IP, karena alamat IP mudah diganti penyerang. */
+const LOGIN_LIMIT = { limit: 5, windowMs: 15 * 60 * 1000 };
+const isPasswordAllowed = createRateLimiter(LOGIN_LIMIT);
+const isCodeAllowed = createRateLimiter(LOGIN_LIMIT);
 /** Cookie sementara antara langkah kata sandi dan langkah kode pada mode lokal. */
 const PENDING_COOKIE = "ssc_portal_pending";
 const PENDING_MS = 5 * 60 * 1000;
@@ -88,14 +94,16 @@ function isLocalCodeValid(code: string) {
   return Boolean(secret) && verifyTotpCode(secret as string, code);
 }
 
-async function verifyLocal(code: string) {
-  const cookieStore = await cookies();
-  const pending = await verifySession(cookieStore.get(PENDING_COOKIE)?.value, sessionSecret());
-  if (!pending || !isLocalCodeValid(code)) return null;
+async function pendingLocalEmail() {
+  const pending = await verifySession((await cookies()).get(PENDING_COOKIE)?.value, sessionSecret());
+  return pending?.email ?? null;
+}
 
-  cookieStore.delete(PENDING_COOKIE);
-  await writeLocalSession(pending.email);
-  return pending.email;
+async function verifyLocal(code: string, email: string) {
+  if (!isLocalCodeValid(code)) return false;
+  (await cookies()).delete(PENDING_COOKIE);
+  await writeLocalSession(email);
+  return true;
 }
 
 /* ---------- Mode Supabase ---------- */
@@ -122,17 +130,22 @@ async function signInSupabase(email: string, password: string): Promise<SignInRe
   return { ok: true, next: "enroll", factorId: data.id, qrCode: data.totp.qr_code, secret: data.totp.secret };
 }
 
+async function pendingSupabaseEmail() {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.auth.getUser();
+  return data.user?.email ?? null;
+}
+
 async function verifySupabase(code: string, factorId: string) {
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
-  if (error) return null;
-  const { data } = await supabase.auth.getUser();
-  return data.user?.email ?? null;
+  return !error;
 }
 
 /* ---------- API untuk halaman dan aksi ---------- */
 
 export async function signIn(email: string, password: string): Promise<SignInResult> {
+  if (!isPasswordAllowed(email.toLowerCase())) return { ok: false, message: TOO_MANY_ATTEMPTS };
   return getPortalBackend() === "local" ? signInLocal(email, password) : signInSupabase(email, password);
 }
 
@@ -140,8 +153,13 @@ export async function verifySecondFactor(
   code: string,
   factorId: string | null,
 ): Promise<{ ok: true; email: string } | { ok: false; message: string }> {
-  const email = getPortalBackend() === "local" ? await verifyLocal(code) : await verifySupabase(code, factorId ?? "");
-  return email ? { ok: true, email } : { ok: false, message: INVALID_CODE };
+  const isLocal = getPortalBackend() === "local";
+  const email = isLocal ? await pendingLocalEmail() : await pendingSupabaseEmail();
+  if (!email) return { ok: false, message: INVALID_CODE };
+  if (!isCodeAllowed(email.toLowerCase())) return { ok: false, message: TOO_MANY_ATTEMPTS };
+
+  const valid = isLocal ? await verifyLocal(code, email) : await verifySupabase(code, factorId ?? "");
+  return valid ? { ok: true, email } : { ok: false, message: INVALID_CODE };
 }
 
 async function getPortalSession(): Promise<PortalSession | null> {
