@@ -8,6 +8,7 @@ import {
 import { POSE_POINTS } from "@/lib/stroke/arm-metrics";
 import { TRACKED_FACE_POINTS } from "@/lib/stroke/face-metrics";
 import { headPoseFromMatrix, type HeadPose } from "@/lib/stroke/head-pose";
+import type { Point } from "@/lib/stroke/math";
 import type { ArmSide, FaceFrame, PoseFrame } from "@/lib/stroke/types";
 
 /**
@@ -63,6 +64,8 @@ export interface FaceReading {
   faceCount: number;
   frame: FaceFrame | null;
   headPose: HeadPose | null;
+  /** Semua titik wajah di gambar (0 sampai 1), hanya untuk digambar di layar. */
+  landmarks: Point[] | null;
 }
 
 /**
@@ -71,7 +74,7 @@ export interface FaceReading {
  */
 export function readFace(result: FaceLandmarkerResult, t: number, size: FrameSize): FaceReading {
   const faceCount = result.faceLandmarks.length;
-  if (faceCount !== 1) return { faceCount, frame: null, headPose: null };
+  if (faceCount !== 1) return { faceCount, frame: null, headPose: null, landmarks: null };
 
   const landmarks = result.faceLandmarks[0];
   const points: FaceFrame["points"] = {};
@@ -84,6 +87,7 @@ export function readFace(result: FaceLandmarkerResult, t: number, size: FrameSiz
     faceCount,
     frame: { t, points },
     headPose: matrix ? headPoseFromMatrix(matrix.data) : null,
+    landmarks,
   };
 }
 
@@ -107,5 +111,6 @@ export function readPose(result: PoseLandmarkerResult, t: number): PoseFrame | n
     t,
     left: side(POSE_POINTS.leftShoulder, POSE_POINTS.leftElbow, POSE_POINTS.leftWrist),
     right: side(POSE_POINTS.rightShoulder, POSE_POINTS.rightElbow, POSE_POINTS.rightWrist),
+    screen,
   };
 }

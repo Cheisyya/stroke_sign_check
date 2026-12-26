@@ -31,6 +31,27 @@ function averageY(frames: PoseFrame[], pick: (frame: PoseFrame) => number) {
   return mean(frames.map(pick));
 }
 
+/** Detik pertama dan detik terakhir dari frame yang sudah terekam. */
+function firstAndLast(frames: PoseFrame[]) {
+  const startTime = frames[0].t;
+  const endTime = frames[frames.length - 1].t;
+  return {
+    first: frames.filter((f) => f.t - startTime <= WINDOW_MS),
+    last: frames.filter((f) => endTime - f.t <= WINDOW_MS),
+  };
+}
+
+/** Turunnya tiap pergelangan dibagi panjang lengan. Dipakai hasil akhir dan angka di layar saat merekam. */
+export function armDrops(frames: PoseFrame[]) {
+  const { first, last } = firstAndLast(frames);
+  const drop = (side: "left" | "right") =>
+    (averageY(last, (f) => f[side].wrist.y) - averageY(first, (f) => f[side].wrist.y)) /
+    mean(first.map((f) => armLength(f[side])));
+  const left = drop("left");
+  const right = drop("right");
+  return { left, right, drift: Math.abs(left - right) };
+}
+
 /**
  * Turun = (y pergelangan akhir - y pergelangan awal) / panjang lengan, lalu
  * kiri dan kanan dibandingkan. Koordinat dunia dipakai karena lengan yang
@@ -41,11 +62,7 @@ export function evaluateArms(frames: PoseFrame[], thresholds: Thresholds): ArmRe
     return { status: "inconclusive", note: "Bahu dan pergelangan tidak cukup lama terlihat." };
   }
 
-  const startTime = frames[0].t;
-  const endTime = frames[frames.length - 1].t;
-  const first = frames.filter((f) => f.t - startTime <= WINDOW_MS);
-  const last = frames.filter((f) => endTime - f.t <= WINDOW_MS);
-
+  const { first } = firstAndLast(frames);
   const leftLength = mean(first.map((f) => armLength(f.left)));
   const rightLength = mean(first.map((f) => armLength(f.right)));
   if (leftLength === 0 || rightLength === 0) {
@@ -67,12 +84,6 @@ export function evaluateArms(frames: PoseFrame[], thresholds: Thresholds): ArmRe
     return { status: "flagged", note: "Satu lengan tidak bisa diangkat setinggi lengan lainnya." };
   }
 
-  const leftDrop =
-    (averageY(last, (f) => f.left.wrist.y) - averageY(first, (f) => f.left.wrist.y)) / leftLength;
-  const rightDrop =
-    (averageY(last, (f) => f.right.wrist.y) - averageY(first, (f) => f.right.wrist.y)) /
-    rightLength;
-  const drift = Math.abs(leftDrop - rightDrop);
-
+  const { drift } = armDrops(frames);
   return { status: isFlagged("armDriftMax", drift, thresholds) ? "flagged" : "normal", drift };
 }

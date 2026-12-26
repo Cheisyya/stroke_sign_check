@@ -23,6 +23,8 @@ export interface PoseFrame {
   t: number;
   left: ArmSide;
   right: ArmSide;
+  /** Semua titik Pose di gambar (0 sampai 1), hanya untuk digambar di layar. */
+  screen: Point[];
 }
 
 export interface LoudnessSample {

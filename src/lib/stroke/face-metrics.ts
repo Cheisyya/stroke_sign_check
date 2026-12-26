@@ -3,7 +3,7 @@ import { isFlagged, type Thresholds } from "@/lib/stroke/thresholds";
 import type { FaceFrame, SmileResult } from "@/lib/stroke/types";
 
 /** Nomor titik MediaPipe Face Landmarker. "Kanan" berarti sisi kanan pasien. */
-const FACE_POINTS = {
+export const FACE_POINTS = {
   mouthRight: 61,
   mouthLeft: 291,
   cheekRight: 234,
@@ -126,13 +126,10 @@ function mouthShapeDifference(frames: FaceFrame[]) {
   return mean(frames.map(foldedMouthDifference));
 }
 
-/**
- * Rasio jarak gerak (adaptasi Kim dkk., 2015): pergeseran terjauh tiap sudut
- * bibir dari posisi diam, sisi yang lebih kecil dibagi sisi yang lebih besar.
- */
-function movementRatio(neutral: FaceFrame[], smiling: FaceFrame[]) {
+/** Posisi rata-rata sudut bibir saat wajah diam. */
+function restingCorners(neutral: FaceFrame[]) {
   const neutralCorners = neutral.map(mouthCorners);
-  const rest = {
+  return {
     right: {
       x: mean(neutralCorners.map((c) => c.right.x)),
       y: mean(neutralCorners.map((c) => c.right.y)),
@@ -142,7 +139,23 @@ function movementRatio(neutral: FaceFrame[], smiling: FaceFrame[]) {
       y: mean(neutralCorners.map((c) => c.left.y)),
     },
   };
+}
 
+/** Gerak sudut bibir di frame terakhir dari posisi diam, dibagi lebar wajah. Untuk angka di layar saat merekam. */
+export function currentMouthMovement(frames: FaceFrame[]) {
+  const neutral = frames.filter((f) => f.t < SMILE_PHASES.neutralEnd);
+  if (neutral.length === 0) return null;
+  const rest = restingCorners(neutral);
+  const current = mouthCorners(frames[frames.length - 1]);
+  return { left: distance(current.left, rest.left), right: distance(current.right, rest.right) };
+}
+
+/**
+ * Rasio jarak gerak (adaptasi Kim dkk., 2015): pergeseran terjauh tiap sudut
+ * bibir dari posisi diam, sisi yang lebih kecil dibagi sisi yang lebih besar.
+ */
+function movementRatio(neutral: FaceFrame[], smiling: FaceFrame[]) {
+  const rest = restingCorners(neutral);
   const smilingCorners = smiling.map(mouthCorners);
   const rightReach = Math.max(...smilingCorners.map((c) => distance(c.right, rest.right)));
   const leftReach = Math.max(...smilingCorners.map((c) => distance(c.left, rest.left)));

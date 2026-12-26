@@ -13,9 +13,10 @@ import { useAnimationLoop } from "@/hooks/use-animation-loop";
 import { useLandmarker } from "@/hooks/use-landmarker";
 import { useSingleFlight } from "@/hooks/use-single-flight";
 import { useTimedRecording } from "@/hooks/use-timed-recording";
-import { ARM_TEST_DURATION_MS, evaluateArms } from "@/lib/stroke/arm-metrics";
+import { ARM_TEST_DURATION_MS, armDrops, evaluateArms } from "@/lib/stroke/arm-metrics";
 import type { Thresholds } from "@/lib/stroke/thresholds";
 import type { ArmResult, PoseFrame } from "@/lib/stroke/types";
+import { clearLandmarks, drawArms } from "@/lib/vision/draw-landmarks";
 import { detectPose } from "@/lib/vision/vision-client";
 import { cn } from "@/lib/utils";
 
@@ -27,10 +28,12 @@ type ArmStepProps = {
 
 export function ArmStep({ stream, thresholds, onComplete }: ArmStepProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const framesRef = useRef<PoseFrame[]>([]);
   const poseStatus = useLandmarker("pose");
   const detection = useSingleFlight();
   const [armsVisible, setArmsVisible] = useState(false);
+  const [drops, setDrops] = useState<ReturnType<typeof armDrops> | null>(null);
   const [result, setResult] = useState<ArmResult | null>(null);
 
   const recording = useTimedRecording({
@@ -41,10 +44,13 @@ export function ArmStep({ stream, thresholds, onComplete }: ArmStepProps) {
       detection.run(async () => {
         const frame = await detectPose(video, elapsed);
         if (frame) framesRef.current.push(frame);
+        setDrops(frame && armDrops(framesRef.current));
+        drawArms(canvasRef.current, video, frame?.screen ?? null);
       });
     },
     onFinish: async () => {
       await detection.flush();
+      clearLandmarks(canvasRef.current);
       setResult(evaluateArms(framesRef.current, thresholds));
     },
   });
@@ -56,13 +62,16 @@ export function ArmStep({ stream, thresholds, onComplete }: ArmStepProps) {
     const video = videoRef.current;
     if (!video || video.readyState < 2) return;
     detection.run(async () => {
-      const visible = (await detectPose(video, now)) !== null;
+      const frame = await detectPose(video, now);
+      drawArms(canvasRef.current, video, frame?.screen ?? null);
+      const visible = frame !== null;
       setArmsVisible((prev) => (prev === visible ? prev : visible));
     });
-  }, poseStatus === "ready" && !isBusy && !result);
+  }, poseStatus === "ready" && (recording.phase === "idle" || recording.phase === "countdown"));
 
   const startRecording = () => {
     framesRef.current = [];
+    setDrops(null);
     setResult(null);
     recording.start();
   };
@@ -84,7 +93,7 @@ export function ArmStep({ stream, thresholds, onComplete }: ArmStepProps) {
       }
     >
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <CameraView stream={stream} videoRef={videoRef} guide="body">
+        <CameraView stream={stream} videoRef={videoRef} canvasRef={canvasRef} guide="body">
           <ModelStatus status={poseStatus} />
           <RecordingOverlay
             phase={recording.phase}
@@ -92,6 +101,11 @@ export function ArmStep({ stream, thresholds, onComplete }: ArmStepProps) {
             elapsed={recording.elapsed}
             durationMs={ARM_TEST_DURATION_MS}
             instruction="Tahan lengan, mata tetap tertutup"
+            readings={[
+              { label: "Turun kiri", value: drops?.left },
+              { label: "Selisih", value: drops?.drift },
+              { label: "Turun kanan", value: drops?.right },
+            ]}
           />
         </CameraView>
 
@@ -105,6 +119,7 @@ export function ArmStep({ stream, thresholds, onComplete }: ArmStepProps) {
               <li>Luruskan kedua lengan ke depan, telapak ke atas.</li>
               <li>Tutup mata setelah hitungan mundur.</li>
             </ol>
+            {!result && <p className="mt-4 text-sm">Angka di layar: turunnya tangan pasien dibanding panjang lengan.</p>}
           </div>
           {!result && poseStatus === "ready" && (
             <p
