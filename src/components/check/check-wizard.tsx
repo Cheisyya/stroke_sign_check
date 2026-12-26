@@ -139,6 +139,8 @@ export function CheckWizard() {
         )}
         {stepId === "speech" && !sentence && (
           <SentenceStep
+            audio={media.audio}
+            onAudioReady={(audio) => setMedia({ video: null, audio })}
             onComplete={(answer) => {
               setSentence(answer);
               if (answer.sentence === "tidak_bisa") {
