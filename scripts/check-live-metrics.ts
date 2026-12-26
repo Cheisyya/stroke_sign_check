@@ -24,6 +24,10 @@ near(armDrops(poses).left, 0.2);
 near(armDrops(poses).right, 0);
 near(evaluateArms(poses, DEFAULT_THRESHOLDS).drift!, 0.2);
 assert.equal(evaluateArms(poses, DEFAULT_THRESHOLDS).status, "flagged");
+// Lengan hilang di akhir, di awal, atau di tengah rekaman tidak boleh dinilai normal.
+for (const visible of [poses.slice(0, 40), poses.slice(20), poses.filter((p) => p.t < 3000 || p.t > 6000)]) {
+  assert.equal(evaluateArms(visible, DEFAULT_THRESHOLDS).status, "inconclusive");
+}
 
 // Lebar wajah 100 piksel; sudut bibir kiri bergeser 10 piksel saat senyum.
 const face = (t: number, leftShift: number): FaceFrame => {

@@ -27,6 +27,12 @@ function armLength(side: ArmSide) {
   return length3d(side.shoulder, side.elbow) + length3d(side.elbow, side.wrist);
 }
 
+/** Lengan yang jatuh keluar bingkai tidak menghasilkan frame, jadi jeda panjang tidak boleh dianggap normal. */
+function hasLongGap(frames: PoseFrame[]) {
+  const times = [0, ...frames.map((f) => f.t), ARM_TEST_DURATION_MS];
+  return times.some((t, i) => i > 0 && t - times[i - 1] > WINDOW_MS);
+}
+
 function averageY(frames: PoseFrame[], pick: (frame: PoseFrame) => number) {
   return mean(frames.map(pick));
 }
@@ -60,6 +66,13 @@ export function armDrops(frames: PoseFrame[]) {
 export function evaluateArms(frames: PoseFrame[], thresholds: Thresholds): ArmResult {
   if (frames.length < MIN_FRAMES) {
     return { status: "inconclusive", note: "Bahu dan pergelangan tidak cukup lama terlihat." };
+  }
+
+  if (hasLongGap(frames)) {
+    return {
+      status: "inconclusive",
+      note: "Lengan sempat tidak terlihat kamera. Mundur sedikit, lalu ulangi. Kalau satu lengan memang jatuh, segera ke IGD.",
+    };
   }
 
   const { first } = firstAndLast(frames);
