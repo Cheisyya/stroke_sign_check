@@ -1,6 +1,6 @@
 import { ARM_TEST_DURATION_MS, evaluateArms } from "@/lib/stroke/arm-metrics";
 import { evaluateSmile, mouthCornerTrack, SMILE_PHASES } from "@/lib/stroke/face-metrics";
-import { isHeadStraight } from "@/lib/stroke/head-pose";
+import { isMostlyStraight, type HeadPose } from "@/lib/stroke/head-pose";
 import { evaluatePataka, PATAKA_DURATION_MS, rmsToDecibel } from "@/lib/stroke/speech-metrics";
 import type { Thresholds } from "@/lib/stroke/thresholds";
 import type { FaceFrame, LoudnessSample, PoseFrame } from "@/lib/stroke/types";
@@ -9,7 +9,6 @@ import { detectFace, detectPose, loadVisionTask } from "@/lib/vision/vision-clie
 
 const FRAME_STEP_S = 0.1;
 const MIN_RESOLUTION = 1080;
-const MIN_STRAIGHT_SHARE = 0.8;
 const AUDIO_WINDOW = 1024;
 const AUDIO_HOP_S = 0.016;
 const KEYPOINT_STEP_MS = 500;
@@ -88,17 +87,17 @@ export async function analyzeVideo(
     let step = 0;
 
     const faceFrames: FaceFrame[] = [];
-    let straightFrames = 0;
+    const headPoses: (HeadPose | null)[] = [];
     for (const time of smileTimes) {
       await seek(video, time);
       const elapsed = (time - segments.smileStart) * 1000;
       const reading = await detectFace(video, elapsed);
       if (reading.frame) faceFrames.push(reading.frame);
-      if (reading.headPose && isHeadStraight(reading.headPose)) straightFrames++;
+      headPoses.push(reading.headPose);
       onProgress((++step / totalSteps) * 100);
     }
 
-    if (straightFrames / smileTimes.length < MIN_STRAIGHT_SHARE) {
+    if (!isMostlyStraight(headPoses)) {
       return { ok: false, reason: "Arah kepala lebih dari sekitar 10° atau wajah tidak terlihat. Rekam ulang." };
     }
 

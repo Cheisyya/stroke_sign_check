@@ -6,6 +6,7 @@ import { ArmStep } from "@/components/check/steps/arm-step";
 import { FamilyStep } from "@/components/check/steps/family-step";
 import { PermissionStep, type MediaAccess } from "@/components/check/steps/permission-step";
 import { QualityStep } from "@/components/check/steps/quality-step";
+import { SentenceStep, type SentenceResult } from "@/components/check/steps/sentence-step";
 import { SmileStep } from "@/components/check/steps/smile-step";
 import { SpeechStep } from "@/components/check/steps/speech-step";
 import { TimeStep } from "@/components/check/steps/time-step";
@@ -18,6 +19,7 @@ import type {
   ArmResult,
   FamilyAnswers,
   LastKnownWell,
+  PatakaResult,
   SmileResult,
   SpeechResult,
 } from "@/lib/stroke/types";
@@ -49,6 +51,7 @@ export function CheckWizard() {
   const [media, setMedia] = useState<MediaAccess>({ video: null, audio: null });
   const [smile, setSmile] = useState<SmileResult>(NO_CAMERA);
   const [arm, setArm] = useState<ArmResult>(NO_CAMERA);
+  const [sentence, setSentence] = useState<SentenceResult | null>(null);
   const [speech, setSpeech] = useState<SpeechResult | null>(null);
   const [family, setFamily] = useState<FamilyAnswers | null>(null);
 
@@ -62,7 +65,7 @@ export function CheckWizard() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [stepId]);
+  }, [stepId, sentence]);
 
   const goTo = (next: StepId, skip: StepId[] = []) => {
     if (skip.length > 0) setSkipped((prev) => new Set([...prev, ...skip]));
@@ -88,8 +91,8 @@ export function CheckWizard() {
     goTo("speech", result.status === "skipped" ? ["arm"] : []);
   };
 
-  const handleSpeechDone = (result: SpeechResult) => {
-    setSpeech(result);
+  const handleSpeechDone = (answer: SentenceResult, pataka: PatakaResult) => {
+    setSpeech({ ...answer, pataka });
     stopStream(media.audio);
     goTo("family");
   };
@@ -134,12 +137,24 @@ export function CheckWizard() {
         {stepId === "arm" && media.video && (
           <ArmStep stream={media.video} thresholds={thresholds} onComplete={handleArmDone} />
         )}
-        {stepId === "speech" && (
+        {stepId === "speech" && !sentence && (
+          <SentenceStep
+            audio={media.audio}
+            onAudioReady={(audio) => setMedia({ video: null, audio })}
+            onComplete={(answer) => {
+              setSentence(answer);
+              if (answer.sentence === "tidak_bisa") {
+                handleSpeechDone(answer, { status: "skipped", note: "Pasien tidak bisa bicara." });
+              }
+            }}
+          />
+        )}
+        {stepId === "speech" && sentence && (
           <SpeechStep
             audio={media.audio}
             thresholds={thresholds}
             onAudioReady={(audio) => setMedia({ video: null, audio })}
-            onComplete={handleSpeechDone}
+            onComplete={(pataka) => handleSpeechDone(sentence, pataka)}
           />
         )}
         {stepId === "family" && (

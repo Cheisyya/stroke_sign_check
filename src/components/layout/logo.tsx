@@ -3,17 +3,16 @@ import { cn } from "@/lib/utils";
 
 function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8 shrink-0 sm:size-9", className)}>
-      <circle cx="16" cy="16" r="16" className="fill-brand-strong" />
-      <path
-        d="M6.5 17h4l2.5-6 3.6 11 2.6-7H23"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="25" cy="15" r="2" className="fill-lime" />
+    <svg viewBox="0 0 256 256" aria-hidden="true" className={cn("size-8 shrink-0 sm:size-9", className)}>
+      <rect width="256" height="256" rx="64" className="fill-brand-strong" />
+      <g transform="translate(28.2 22.4) scale(.78)">
+        <path d="M104 206L218 92" fill="none" stroke="#fff" strokeWidth="42" strokeLinecap="round" />
+        <path
+          d="M52.85 125.15L96.93 169.23L67.23 198.93L23.15 154.85A21 21 0 0 1 52.85 125.15Z"
+          className="fill-lime"
+        />
+        <circle cx="104" cy="82" r="32" fill="#fff" />
+      </g>
     </svg>
   );
 }

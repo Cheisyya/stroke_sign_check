@@ -5,23 +5,31 @@ import { normalize } from "@/lib/chat/text";
  * pengguna dalam keadaan darurat tidak perlu menunggu jawaban AI.
  * Dianggap darurat bila ada gejala dan tanda bahwa gejala itu sedang terjadi.
  */
+const NOT = "(tidak|tak|gak|ga|nggak|ngga|enggak)";
+const WEAK = "(lemas|lemah|lumpuh|kebas|kesemutan|mati rasa|baal)";
+const SIDE = "(sebelah|separuh|satu sisi|kiri|kanan)(nya)?";
+
 const SYMPTOM_PATTERNS = [
   /\bpelo\b/,
   /\bcadel\b/,
   /\bmencong\b/,
   /\bperot\b/,
-  /\b(lemas|lemah|lumpuh|kebas|kesemutan|mati rasa|baal)\b.*\b(sebelah|separuh|satu sisi)\b/,
+  /\b(mulut|bibir|wajah|muka|senyum)(nya|ku)?\b.*\b(miring|tidak simetris)\b/,
+  new RegExp(`\\b${WEAK}\\b.*\\b${SIDE}\\b`),
+  new RegExp(`\\b${SIDE}\\b.*\\b${WEAK}\\b`),
   /\b(sebelah|separuh)\b.*\b(badan|tubuh|wajah|muka|tangan|kaki)\b/,
-  /\btidak bisa (bicara|ngomong|bergerak|jalan)\b/,
-  /\bsusah (bicara|ngomong)\b/,
+  new RegExp(`\\b${NOT} bisa (bicara|ngomong|bergerak|gerak|digerakkan|digerakin|diangkat|jalan|berdiri)\\b`),
+  /\b(susah|sulit) (bicara|ngomong|digerakkan|digerakin|diangkat)\b/,
+  new RegExp(`\\b(bicara|ngomong|omongan|ucapan)(nya)?\\b.*\\b${NOT} jelas\\b`),
   /\b(pingsan|tidak sadar|tak sadarkan diri)\b/,
   /\bsakit kepala (hebat|parah|luar biasa)\b/,
-  /\bpandangan\b.*\b(gelap|kabur|ganda)\b/,
+  /\b(pandangan|penglihatan)(nya|ku)?\b.*\b(gelap|kabur|buram|ganda)\b/,
 ];
 
 const ONGOING_PATTERNS = [
   /\b(mendadak|tiba tiba|tiba-tiba|barusan|sekarang|sedang|baru saja|tadi)\b/,
-  /\b(ayah|ibu|bapak|mama|papa|suami|istri|kakek|nenek|anak|adik|kakak|tetangga|teman|om|tante|saya|aku)\b/,
+  /\b(ayah|ibu|bapak|mama|papa|suami|istri|kakek|nenek|mbah|anak|adik|kakak|tetangga|teman|om|tante)(ku|nya)?\b/,
+  /\b(saya|aku)\b/,
 ];
 
 export function isEmergencyMessage(message: string) {

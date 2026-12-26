@@ -27,8 +27,35 @@ function armLength(side: ArmSide) {
   return length3d(side.shoulder, side.elbow) + length3d(side.elbow, side.wrist);
 }
 
+/** Lengan yang jatuh keluar bingkai tidak menghasilkan frame, jadi jeda panjang tidak boleh dianggap normal. */
+function hasLongGap(frames: PoseFrame[]) {
+  const times = [0, ...frames.map((f) => f.t), ARM_TEST_DURATION_MS];
+  return times.some((t, i) => i > 0 && t - times[i - 1] > WINDOW_MS);
+}
+
 function averageY(frames: PoseFrame[], pick: (frame: PoseFrame) => number) {
   return mean(frames.map(pick));
+}
+
+/** Detik pertama dan detik terakhir dari frame yang sudah terekam. */
+function firstAndLast(frames: PoseFrame[]) {
+  const startTime = frames[0].t;
+  const endTime = frames[frames.length - 1].t;
+  return {
+    first: frames.filter((f) => f.t - startTime <= WINDOW_MS),
+    last: frames.filter((f) => endTime - f.t <= WINDOW_MS),
+  };
+}
+
+/** Turunnya tiap pergelangan dibagi panjang lengan. Dipakai hasil akhir dan angka di layar saat merekam. */
+export function armDrops(frames: PoseFrame[]) {
+  const { first, last } = firstAndLast(frames);
+  const drop = (side: "left" | "right") =>
+    (averageY(last, (f) => f[side].wrist.y) - averageY(first, (f) => f[side].wrist.y)) /
+    mean(first.map((f) => armLength(f[side])));
+  const left = drop("left");
+  const right = drop("right");
+  return { left, right, drift: Math.abs(left - right) };
 }
 
 /**
@@ -41,11 +68,14 @@ export function evaluateArms(frames: PoseFrame[], thresholds: Thresholds): ArmRe
     return { status: "inconclusive", note: "Bahu dan pergelangan tidak cukup lama terlihat." };
   }
 
-  const startTime = frames[0].t;
-  const endTime = frames[frames.length - 1].t;
-  const first = frames.filter((f) => f.t - startTime <= WINDOW_MS);
-  const last = frames.filter((f) => endTime - f.t <= WINDOW_MS);
+  if (hasLongGap(frames)) {
+    return {
+      status: "inconclusive",
+      note: "Lengan sempat tidak terlihat kamera. Mundur sedikit, lalu ulangi. Kalau satu lengan memang jatuh, segera ke IGD.",
+    };
+  }
 
+  const { first } = firstAndLast(frames);
   const leftLength = mean(first.map((f) => armLength(f.left)));
   const rightLength = mean(first.map((f) => armLength(f.right)));
   if (leftLength === 0 || rightLength === 0) {
@@ -67,12 +97,6 @@ export function evaluateArms(frames: PoseFrame[], thresholds: Thresholds): ArmRe
     return { status: "flagged", note: "Satu lengan tidak bisa diangkat setinggi lengan lainnya." };
   }
 
-  const leftDrop =
-    (averageY(last, (f) => f.left.wrist.y) - averageY(first, (f) => f.left.wrist.y)) / leftLength;
-  const rightDrop =
-    (averageY(last, (f) => f.right.wrist.y) - averageY(first, (f) => f.right.wrist.y)) /
-    rightLength;
-  const drift = Math.abs(leftDrop - rightDrop);
-
+  const { drift } = armDrops(frames);
   return { status: isFlagged("armDriftMax", drift, thresholds) ? "flagged" : "normal", drift };
 }

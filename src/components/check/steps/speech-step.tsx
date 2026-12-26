@@ -11,7 +11,7 @@ import { useTimedRecording } from "@/hooks/use-timed-recording";
 import { isStreamLive, mediaErrorMessage, requestMicrophone } from "@/lib/media-access";
 import { evaluatePataka, PATAKA_DURATION_MS } from "@/lib/stroke/speech-metrics";
 import type { Thresholds } from "@/lib/stroke/thresholds";
-import type { LoudnessSample, PatakaResult, SpeechResult } from "@/lib/stroke/types";
+import type { LoudnessSample, PatakaResult } from "@/lib/stroke/types";
 
 const METER_FLOOR_DB = -70;
 const SKIPPED: PatakaResult = { status: "skipped", note: "Rekaman suara dilewati." };
@@ -21,7 +21,7 @@ type SpeechStepProps = {
   thresholds: Thresholds;
   /** Dipanggil bila mikrofon baru diizinkan di langkah ini. */
   onAudioReady: (audio: MediaStream) => void;
-  onComplete: (result: SpeechResult) => void;
+  onComplete: (pataka: PatakaResult) => void;
 };
 
 export function SpeechStep({ audio, thresholds, onAudioReady, onComplete }: SpeechStepProps) {
@@ -70,14 +70,14 @@ export function SpeechStep({ audio, thresholds, onAudioReady, onComplete }: Spee
         <>
           <Button
             variant="ghost"
-            onClick={() => onComplete({ isNewOnset: null, pataka: SKIPPED })}
+            onClick={() => onComplete(SKIPPED)}
             disabled={isBusy}
             className={pataka ? "invisible max-sm:hidden" : undefined}
           >
             Lewati
           </Button>
           <Button
-            onClick={() => pataka && onComplete({ isNewOnset: null, pataka })}
+            onClick={() => pataka && onComplete(pataka)}
             disabled={!pataka || isBusy}
           >
             Lanjut
