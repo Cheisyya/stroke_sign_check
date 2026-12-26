@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Palet mengikuti PRD (website RSPON). Teks putih hanya di atas brand-strong atau danger. */
+  --color-brand: #0e9f8d;
+  --color-brand-strong: #127b81;
+  --color-brand-soft: #e8f5f4;
+  --color-lime: #d2dc02;
+  --color-ink: #111111;
+  --color-body: #374151;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-canvas: #f9fafb;
+  /* Khusus keadaan darurat: info 119 dan tanda bahaya. */
+  --color-danger: #dc2626;
+
+  /* Ukuran huruf menyusut mengikuti lebar layar, jadi judul tidak memenuhi layar HP. */
+  --text-display: clamp(1.875rem, 1.1rem + 2.8vw, 3.75rem);
+  --text-display--line-height: 1.12;
+  --text-title: clamp(1.5rem, 1.15rem + 1.7vw, 2.75rem);
+  --text-title--line-height: 1.18;
+  --text-subtitle: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  --text-subtitle--line-height: 1.35;
+  --text-lead: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+  --text-lead--line-height: 1.65;
+
+  --radius-panel: 1.75rem;
+  --header-height: 4rem;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-scan: scan 3.6s ease-in-out infinite alternate;
+  --animate-fill: fill 5s linear both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translate3d(12%, 10%, 0) scale(1.15);
+    }
+  }
+
+  @keyframes scan {
+    from {
+      top: 12%;
+    }
+    to {
+      top: 82%;
+    }
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-canvas text-body antialiased;
+    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-ink;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-lime text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-strong;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@utility surface {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background-color: #fff;
+}
+
+/* Gradasi lembut untuk latar halaman yang berisi formulir. */
+@utility soft-gradient {
+  background:
+    radial-gradient(60rem 32rem at 100% 0%, color-mix(in oklab, var(--color-lime) 22%, transparent), transparent 70%),
+    radial-gradient(60rem 40rem at 0% 0%, color-mix(in oklab, var(--color-brand) 24%, transparent), transparent 70%),
+    var(--color-canvas);
+}
+
+/* Bidang gelap. Titik paling terangnya brand-strong, jadi teks putih tetap terbaca. */
+@utility deep-gradient {
+  background: linear-gradient(
+    125deg,
+    color-mix(in oklab, var(--color-brand-strong) 48%, black),
+    var(--color-brand-strong)
+  );
+}
+
+/* Muncul mengikuti gulir. Browser tanpa dukungan langsung menampilkan isinya. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Bilah yang terisi mengikuti gulir. Induknya memakai overflow-clip, sebab overflow-hidden ikut dihitung sebagai area gulir. */
+@utility scroll-fill {
+  transform-origin: left;
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 60%;
+    }
+  }
+}
+
+/* Leaflet membawa CSS sendiri; bagian ini hanya menyesuaikan dengan tema. */
+.leaflet-container {
+  font-family: inherit;
+}
+
+.facility-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  border-radius: 9999px 9999px 9999px 0;
+  background: var(--color-brand-strong);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transform: rotate(-45deg);
+}
+
+.facility-pin > span {
+  transform: rotate(45deg);
+}
+
+.user-pin {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 6px rgb(17 17 17 / 0.15);
+}

@@ -1,0 +1,506 @@
+[
+  {
+    "id": "pengertian-stroke",
+    "title": "Apa itu stroke",
+    "text": "Stroke terjadi ketika aliran darah ke sebagian otak terhenti, baik karena pembuluh darah tersumbat maupun pecah. Tanpa pasokan darah, sel otak kekurangan oksigen dan mulai rusak dalam hitungan menit. Akibatnya bisa berupa kelumpuhan, gangguan bicara, gangguan penglihatan, hingga kematian. Stroke adalah keadaan gawat darurat yang membutuhkan penanganan segera di rumah sakit.",
+    "sourceTitle": "NHS · Stroke",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "stroke-iskemik",
+    "title": "Stroke iskemik (sumbatan)",
+    "text": "Stroke iskemik adalah jenis stroke yang paling sering terjadi. Penyebabnya sumbatan pada pembuluh darah otak, misalnya oleh gumpalan darah atau penumpukan lemak. Pada stroke jenis ini dokter dapat memberikan obat penghancur gumpalan atau tindakan membuka sumbatan, tetapi hanya dalam batas waktu tertentu sejak gejala muncul. Karena itu pasien perlu tiba di rumah sakit secepat mungkin.",
+    "sourceTitle": "NHS · Stroke causes",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/causes/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "stroke-hemoragik",
+    "title": "Stroke hemoragik (perdarahan)",
+    "text": "Stroke hemoragik terjadi ketika pembuluh darah di otak pecah sehingga darah merembes ke jaringan otak. Penyebab yang sering adalah tekanan darah tinggi yang tidak terkontrol dan kelainan pembuluh darah. Gejalanya bisa berupa sakit kepala sangat hebat yang mendadak, muntah, penurunan kesadaran, serta kelemahan separuh tubuh. Jenis stroke hanya bisa dipastikan dokter melalui pemeriksaan seperti CT scan.",
+    "sourceTitle": "NHS · Stroke causes",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/causes/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "tia",
+    "title": "Serangan stroke ringan (TIA)",
+    "text": "Transient Ischemic Attack (TIA) atau serangan stroke ringan memiliki gejala yang sama dengan stroke, tetapi membaik sendiri dalam beberapa menit hingga beberapa jam. TIA bukan berarti aman. TIA merupakan tanda peringatan bahwa stroke yang lebih berat bisa terjadi dalam waktu dekat. Orang yang mengalami gejala seperti ini tetap perlu segera diperiksa di IGD walaupun gejalanya sudah hilang.",
+    "sourceTitle": "NHS · Transient ischaemic attack",
+    "sourceUrl": "https://www.nhs.uk/conditions/transient-ischaemic-attack-tia/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "segera-ke-rs",
+    "title": "Tanda stroke SeGeRa Ke RS",
+    "text": "Kementerian Kesehatan mengenalkan singkatan SeGeRa Ke RS untuk mengingat tanda stroke. Se: senyum tidak simetris atau wajah mencong. Ge: gerak separuh tubuh lemah atau tidak bisa digerakkan. Ra: bicara pelo, sulit dimengerti, atau tidak bisa bicara. Ke: kebas atau baal di separuh tubuh. R: rabun atau pandangan tiba-tiba kabur. S: sakit kepala hebat yang mendadak, bisa disertai gangguan keseimbangan. Jika satu tanda saja muncul mendadak, segera bawa ke rumah sakit.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "batas-waktu",
+    "title": "Mengapa waktu sangat penting",
+    "text": "Pada stroke, setiap menit berarti semakin banyak sel otak yang rusak. Pengobatan untuk membuka sumbatan pembuluh darah dibatasi waktu, sekitar 4,5 jam sejak gejala pertama muncul menurut Kemenkes. Semakin cepat pasien tiba di IGD, semakin besar peluang pemulihan dan semakin kecil risiko kecacatan. Jangan menunggu gejala membaik sendiri.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "pertolongan-pertama",
+    "title": "Yang perlu dilakukan saat melihat tanda stroke",
+    "text": "Jika melihat tanda stroke, segera hubungi layanan gawat darurat 119 atau bawa pasien ke IGD rumah sakit terdekat yang memiliki fasilitas penanganan stroke. Catat jam terakhir pasien terlihat normal, karena informasi ini sangat dibutuhkan dokter. Temani pasien, longgarkan pakaian yang ketat, dan jika pasien muntah atau kesadarannya menurun, posisikan miring agar tidak tersedak.",
+    "sourceTitle": "NHS · Stroke symptoms",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/symptoms/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "jangan-beri-minum",
+    "title": "Jangan beri makan, minum, atau obat",
+    "text": "Saat serangan stroke, kemampuan menelan pasien bisa terganggu sehingga makanan atau minuman dapat masuk ke saluran napas dan menyebabkan tersedak atau radang paru. Jangan memberikan makan, minum, atau obat apa pun, termasuk obat pengencer darah atau obat tekanan darah, sebelum pasien diperiksa dokter. Jenis stroke harus dipastikan dulu karena penanganan stroke sumbatan dan perdarahan berbeda.",
+    "sourceTitle": "NHS · Stroke treatment",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/treatment/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "mitos-tusuk-jari",
+    "title": "Mitos menusuk jari saat stroke",
+    "text": "Di masyarakat beredar anjuran menusuk sepuluh ujung jari atau telinga dengan jarum untuk mengeluarkan darah saat serangan stroke. Tidak ada bukti ilmiah bahwa cara ini menolong. Tindakan ini justru membuang waktu berharga yang seharusnya dipakai untuk membawa pasien ke rumah sakit, dan berisiko menimbulkan infeksi. Pertolongan yang tepat adalah segera menghubungi 119 atau pergi ke IGD.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "layanan-119",
+    "title": "Layanan gawat darurat 119",
+    "text": "Nomor 119 adalah layanan gawat darurat medis nasional di Indonesia. Panggilan ke 119 gratis dan diterima pusat komando nasional selama 24 jam, lalu diteruskan ke layanan di daerah setempat. Cakupan ambulans di setiap daerah bisa berbeda, sehingga jika ambulans tidak segera tersedia, keluarga dapat langsung membawa pasien ke IGD terdekat.",
+    "sourceTitle": "Kementerian Kesehatan RI",
+    "sourceUrl": "https://www.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "angka-stroke-indonesia",
+    "title": "Beban stroke di Indonesia",
+    "text": "Stroke merupakan salah satu penyebab kematian dan kecacatan terbesar di Indonesia, dengan lebih dari 350 ribu kematian setiap tahun menurut Kemenkes. Banyak pasien terlambat tiba di rumah sakit karena keluarga tidak mengenali tanda stroke atau menunggu gejala membaik. Mengenali tanda stroke sejak awal dan segera ke IGD dapat menyelamatkan nyawa dan mengurangi kecacatan.",
+    "sourceTitle": "Kementerian Kesehatan RI",
+    "sourceUrl": "https://www.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "faktor-risiko-diubah",
+    "title": "Faktor risiko yang bisa dikendalikan",
+    "text": "Banyak faktor risiko stroke dapat dikendalikan, yaitu tekanan darah tinggi, diabetes, kolesterol tinggi, merokok, kurang aktivitas fisik, berat badan berlebih, pola makan tinggi garam dan lemak, konsumsi alkohol, serta penyakit jantung seperti detak jantung tidak teratur. Menurut Kemenkes, sekitar 90% stroke dapat dicegah dengan mengendalikan faktor-faktor ini.",
+    "sourceTitle": "NHS · Stroke prevention",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/prevention/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "faktor-risiko-tetap",
+    "title": "Faktor risiko yang tidak bisa diubah",
+    "text": "Beberapa faktor risiko stroke tidak bisa diubah, yaitu usia yang semakin tua, riwayat stroke pada keluarga inti, jenis kelamin, dan riwayat stroke atau TIA sebelumnya. Orang dengan faktor risiko ini perlu lebih disiplin mengendalikan faktor risiko lain yang bisa diubah, seperti tekanan darah dan kebiasaan merokok, serta rutin memeriksakan kesehatan.",
+    "sourceTitle": "NHS · Stroke causes",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/causes/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "hipertensi",
+    "title": "Tekanan darah tinggi dan stroke",
+    "text": "Tekanan darah tinggi atau hipertensi adalah faktor risiko stroke yang paling penting. Tekanan yang tinggi terus-menerus merusak dinding pembuluh darah sehingga lebih mudah tersumbat atau pecah. Hipertensi sering tidak menimbulkan keluhan, jadi satu-satunya cara mengetahuinya adalah mengukur tekanan darah secara rutin, misalnya di puskesmas atau posbindu.",
+    "sourceTitle": "WHO · Hypertension",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "diabetes",
+    "title": "Diabetes dan stroke",
+    "text": "Diabetes atau kadar gula darah tinggi dalam jangka panjang merusak pembuluh darah, termasuk pembuluh darah otak, sehingga meningkatkan risiko stroke. Pemeriksaan gula darah secara berkala membantu mengetahui diabetes sejak dini. Bagi penderita diabetes, menjaga gula darah tetap terkontrol bersama dokter merupakan bagian penting dari pencegahan stroke.",
+    "sourceTitle": "WHO · Diabetes",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "kolesterol",
+    "title": "Kolesterol dan stroke",
+    "text": "Kolesterol tinggi dapat menumpuk di dinding pembuluh darah dan membentuk plak yang mempersempit aliran darah. Plak ini bisa pecah dan memicu gumpalan darah yang menyumbat pembuluh darah otak. Pemeriksaan kolesterol berkala, pola makan rendah lemak jenuh, dan aktivitas fisik membantu menjaga kadar kolesterol.",
+    "sourceTitle": "NHS · Stroke prevention",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/prevention/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "merokok",
+    "title": "Merokok dan stroke",
+    "text": "Merokok merusak dinding pembuluh darah, mempercepat penumpukan plak, dan membuat darah lebih mudah menggumpal. Perokok memiliki risiko stroke yang jauh lebih tinggi dibanding bukan perokok. Paparan asap rokok orang lain juga meningkatkan risiko. Berhenti merokok menurunkan risiko stroke secara bertahap dan bermanfaat pada usia berapa pun.",
+    "sourceTitle": "WHO · Tobacco",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "aktivitas-fisik",
+    "title": "Aktivitas fisik untuk mencegah stroke",
+    "text": "Aktivitas fisik teratur membantu menurunkan tekanan darah, menjaga berat badan, serta memperbaiki kadar gula dan kolesterol darah. Kemenkes menganjurkan aktivitas fisik minimal 30 menit setiap hari, misalnya jalan cepat, bersepeda, atau senam. Bagi yang memiliki penyakit tertentu, sebaiknya konsultasikan jenis aktivitas yang aman dengan tenaga kesehatan.",
+    "sourceTitle": "WHO · Physical activity",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "pola-makan",
+    "title": "Pola makan dan garam",
+    "text": "Pola makan seimbang membantu mencegah stroke. Perbanyak sayur, buah, dan biji-bijian, serta batasi gula, garam, dan lemak. Kemenkes menganjurkan batas konsumsi harian sekitar 4 sendok makan gula, 1 sendok teh garam, dan 5 sendok makan minyak. Garam berlebih meningkatkan tekanan darah, salah satu penyebab utama stroke.",
+    "sourceTitle": "WHO · Salt reduction",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "cerdik",
+    "title": "Gerakan CERDIK",
+    "text": "CERDIK adalah langkah pencegahan penyakit tidak menular termasuk stroke dari Kemenkes. C: cek kesehatan secara rutin. E: enyahkan asap rokok. R: rajin aktivitas fisik. D: diet sehat dengan kalori seimbang. I: istirahat cukup. K: kelola stres. Menjalankan CERDIK membantu mengendalikan tekanan darah, gula darah, dan kolesterol.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "cek-rutin",
+    "title": "Cek kesehatan rutin di puskesmas",
+    "text": "Pemeriksaan tekanan darah, gula darah, dan kolesterol dapat dilakukan di puskesmas atau pos pembinaan terpadu (posbindu) penyakit tidak menular. Pemeriksaan rutin penting karena hipertensi, diabetes, dan kolesterol tinggi sering tidak menimbulkan keluhan. Orang dewasa dianjurkan memeriksakan diri secara berkala, lebih sering bila memiliki faktor risiko.",
+    "sourceTitle": "Kementerian Kesehatan RI · Cek Kesehatan Gratis",
+    "sourceUrl": "https://ayosehat.kemkes.go.id/artikel/cek-kesehatan-gratis",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "stroke-usia-muda",
+    "title": "Stroke pada usia muda",
+    "text": "Stroke tidak hanya menyerang orang lanjut usia. Stroke dapat terjadi pada usia muda, terutama pada orang dengan hipertensi, diabetes, kebiasaan merokok, obesitas, atau kelainan jantung dan pembuluh darah. Tanda stroke pada usia muda sama dengan usia lanjut, sehingga gejala mendadak seperti wajah mencong atau lemah separuh tubuh tetap harus segera dibawa ke IGD.",
+    "sourceTitle": "World Stroke Organization · Prevent stroke",
+    "sourceUrl": "https://www.world-stroke.org/world-stroke-day-campaign/prevent-stroke",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "bells-palsy",
+    "title": "Kondisi yang mirip stroke",
+    "text": "Beberapa kondisi dapat menyerupai stroke, misalnya Bell's palsy yang membuat satu sisi wajah lemah, kadar gula darah sangat rendah, migrain, atau kejang. Hanya dokter yang dapat membedakannya melalui pemeriksaan. Karena itu, wajah mencong yang muncul mendadak tetap harus dianggap kemungkinan stroke dan segera diperiksa di IGD.",
+    "sourceTitle": "NHS · Bell's palsy",
+    "sourceUrl": "https://www.nhs.uk/conditions/bells-palsy/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "fibrilasi-atrium",
+    "title": "Penyakit jantung dan stroke",
+    "text": "Detak jantung yang tidak teratur, terutama fibrilasi atrium, dapat membuat darah menggumpal di dalam jantung. Gumpalan ini dapat terbawa aliran darah ke otak dan menyebabkan stroke. Orang yang sering merasakan jantung berdebar tidak teratur sebaiknya memeriksakan diri ke dokter agar kondisinya diketahui dan ditangani.",
+    "sourceTitle": "NHS · Atrial fibrillation",
+    "sourceUrl": "https://www.nhs.uk/conditions/atrial-fibrillation/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "pemulihan",
+    "title": "Pemulihan setelah stroke",
+    "text": "Pemulihan setelah stroke berbeda pada setiap orang, bergantung pada bagian otak yang terkena dan kecepatan penanganan. Rehabilitasi seperti fisioterapi, terapi wicara, dan terapi okupasi membantu pasien belajar kembali bergerak, berbicara, dan melakukan kegiatan sehari-hari. Dukungan keluarga sangat berperan dalam proses pemulihan.",
+    "sourceTitle": "NHS · Stroke recovery",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/recovery/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "stroke-berulang",
+    "title": "Mencegah stroke berulang",
+    "text": "Orang yang pernah mengalami stroke atau TIA berisiko mengalami stroke kembali. Pencegahan stroke berulang meliputi kontrol rutin ke dokter, menjalankan pengobatan sesuai anjuran dokter, mengendalikan tekanan darah, gula darah, dan kolesterol, berhenti merokok, serta menjalani pola hidup sehat. Jangan menghentikan atau mengganti obat tanpa berkonsultasi dengan dokter.",
+    "sourceTitle": "NHS · Stroke prevention",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/prevention/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "peran-keluarga",
+    "title": "Peran keluarga saat serangan",
+    "text": "Pasien stroke sering tidak menyadari gejalanya sendiri, sehingga keluarga atau orang di sekitar yang paling berperan mengenali tanda stroke. Keluarga perlu mengenali tanda SeGeRa Ke RS, segera menghubungi 119 atau membawa pasien ke IGD, mencatat waktu terakhir pasien terlihat normal, serta membawa daftar obat yang biasa diminum pasien untuk ditunjukkan kepada dokter.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "pemeriksaan-rs",
+    "title": "Pemeriksaan stroke di rumah sakit",
+    "text": "Di IGD, dokter akan menanyakan waktu gejala mulai muncul, memeriksa kondisi saraf, dan biasanya melakukan pemindaian otak seperti CT scan untuk membedakan stroke sumbatan dan perdarahan. Pemeriksaan darah juga dilakukan, termasuk kadar gula darah. Hasil pemeriksaan ini menentukan pengobatan yang tepat bagi pasien.",
+    "sourceTitle": "NHS · Stroke diagnosis",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/diagnosis/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "posisi-menunggu",
+    "title": "Posisi pasien saat menunggu bantuan",
+    "text": "Sambil menunggu ambulans atau dalam perjalanan ke IGD, biarkan pasien berbaring dengan kepala sedikit ditinggikan bila ia sadar. Jika pasien muntah atau kesadarannya menurun, miringkan tubuhnya agar saluran napas tetap terbuka. Jangan meninggalkan pasien sendirian dan perhatikan napasnya.",
+    "sourceTitle": "NHS · Stroke symptoms",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/symptoms/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "bawa-ke-igd",
+    "title": "Yang dibawa saat ke IGD",
+    "text": "Saat membawa pasien ke IGD, siapkan informasi penting untuk dokter: jam terakhir pasien terlihat normal, gejala yang muncul, daftar obat yang biasa diminum terutama obat pengencer darah, serta riwayat penyakit seperti hipertensi, diabetes, atau penyakit jantung. Informasi ini membantu dokter menentukan penanganan dengan cepat.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "stroke-saat-tidur",
+    "title": "Gejala yang ditemukan saat bangun tidur",
+    "text": "Kadang gejala stroke baru diketahui saat pasien bangun tidur. Dalam keadaan ini, waktu yang dicatat adalah saat terakhir pasien terlihat normal, yaitu sebelum tidur, bukan saat gejala ditemukan. Pasien tetap harus segera dibawa ke IGD walaupun waktu pastinya tidak diketahui.",
+    "sourceTitle": "NHS · Stroke diagnosis",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/diagnosis/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "tanda-lain",
+    "title": "Tanda stroke lain yang perlu diwaspadai",
+    "text": "Selain wajah mencong, lengan lemah, dan bicara pelo, stroke dapat menimbulkan pusing berputar mendadak, kehilangan keseimbangan atau sulit berjalan, sulit menelan, kebingungan, serta penurunan kesadaran. Tanda-tanda ini juga perlu segera diperiksa di IGD bila muncul tiba-tiba.",
+    "sourceTitle": "NHS · Stroke symptoms",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/symptoms/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "mitos-obat-sendiri",
+    "title": "Jangan memberi obat sendiri",
+    "text": "Sebagian orang memberikan obat pengencer darah atau obat tekanan darah saat melihat tanda stroke. Hal ini berbahaya karena stroke perdarahan justru bisa memburuk dengan obat pengencer darah. Hanya dokter yang menentukan obat setelah jenis stroke dipastikan melalui pemeriksaan.",
+    "sourceTitle": "NHS · Stroke treatment",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/treatment/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "mitos-kerokan",
+    "title": "Mitos kerokan dan pijat saat stroke",
+    "text": "Kerokan, pijat, atau mengoleskan minyak tidak dapat mengatasi serangan stroke. Cara-cara tersebut hanya membuang waktu yang sangat berharga. Saat tanda stroke muncul, langkah yang tepat adalah segera menghubungi 119 atau membawa pasien ke IGD.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "mitos-tunggu-membaik",
+    "title": "Mitos menunggu gejala membaik",
+    "text": "Menunggu gejala membaik sebelum ke rumah sakit adalah kekeliruan yang sering terjadi. Gejala yang membaik bisa saja serangan stroke ringan yang menjadi peringatan stroke lebih besar. Pengobatan stroke dibatasi waktu, sehingga pasien perlu segera dibawa ke IGD.",
+    "sourceTitle": "NHS · Transient ischaemic attack",
+    "sourceUrl": "https://www.nhs.uk/conditions/transient-ischaemic-attack-tia/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "hipertensi-diam",
+    "title": "Hipertensi sering tanpa keluhan",
+    "text": "Banyak orang dengan tekanan darah tinggi tidak merasakan keluhan apa pun, sehingga tidak sadar dirinya berisiko stroke. WHO menyebut banyak penderita hipertensi tidak mengetahui kondisinya. Mengukur tekanan darah secara berkala adalah satu-satunya cara untuk mengetahuinya.",
+    "sourceTitle": "WHO · Hypertension",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "kendali-tensi",
+    "title": "Mengendalikan tekanan darah",
+    "text": "Tekanan darah dapat dikendalikan dengan mengurangi garam, berhenti merokok, rajin bergerak, menjaga berat badan, membatasi alkohol, serta minum obat sesuai anjuran dokter bila sudah didiagnosis hipertensi. Obat hipertensi jangan dihentikan sendiri walaupun tidak ada keluhan.",
+    "sourceTitle": "WHO · Hypertension",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "garam-who",
+    "title": "Batas konsumsi garam",
+    "text": "WHO menganjurkan orang dewasa mengonsumsi kurang dari 5 gram garam per hari, kira-kira satu sendok teh. Garam banyak tersembunyi di makanan olahan, makanan kemasan, dan penyedap. Mengurangi garam membantu menurunkan tekanan darah dan risiko stroke.",
+    "sourceTitle": "WHO · Salt reduction",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "makan-sehat",
+    "title": "Pola makan sehat untuk pembuluh darah",
+    "text": "Pola makan sehat mencakup banyak sayur, buah, kacang-kacangan, dan biji-bijian, serta membatasi gula, garam, dan lemak jenuh. WHO menganjurkan makan setidaknya 400 gram sayur dan buah setiap hari. Pola makan seperti ini membantu menjaga tekanan darah, gula darah, dan kolesterol.",
+    "sourceTitle": "WHO · Healthy diet",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "olahraga-who",
+    "title": "Anjuran aktivitas fisik WHO",
+    "text": "WHO menganjurkan orang dewasa melakukan aktivitas fisik sedang minimal 150 menit per minggu, misalnya jalan cepat 30 menit lima hari seminggu. Aktivitas fisik teratur menurunkan risiko hipertensi, diabetes, penyakit jantung, dan stroke.",
+    "sourceTitle": "WHO · Physical activity",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "berhenti-merokok",
+    "title": "Manfaat berhenti merokok",
+    "text": "Berhenti merokok bermanfaat pada usia berapa pun. Risiko penyakit jantung dan stroke menurun bertahap setelah berhenti merokok. Bantuan untuk berhenti merokok tersedia di fasilitas kesehatan, termasuk konseling di puskesmas.",
+    "sourceTitle": "WHO · Tobacco",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/tobacco",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "obesitas",
+    "title": "Berat badan berlebih dan stroke",
+    "text": "Berat badan berlebih dan obesitas meningkatkan risiko hipertensi, diabetes, dan kolesterol tinggi, yang semuanya merupakan faktor risiko stroke. Menurunkan berat badan secara bertahap melalui pola makan sehat dan aktivitas fisik membantu menurunkan risiko tersebut.",
+    "sourceTitle": "NHS · Stroke prevention",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/prevention/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "alkohol",
+    "title": "Alkohol dan stroke",
+    "text": "Konsumsi alkohol berlebihan dapat menaikkan tekanan darah dan memicu detak jantung tidak teratur, sehingga meningkatkan risiko stroke. Menghindari atau membatasi alkohol merupakan bagian dari pencegahan stroke.",
+    "sourceTitle": "NHS · Stroke prevention",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/prevention/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "diabetes-kontrol",
+    "title": "Menjaga gula darah tetap terkontrol",
+    "text": "Penderita diabetes perlu memeriksakan gula darah secara rutin, menjalankan pola makan yang dianjurkan, aktif bergerak, dan minum obat sesuai anjuran dokter. Gula darah yang terkontrol membantu mencegah kerusakan pembuluh darah, termasuk pembuluh darah otak.",
+    "sourceTitle": "WHO · Diabetes",
+    "sourceUrl": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "stroke-di-dunia",
+    "title": "Stroke di dunia",
+    "text": "Menurut World Stroke Organization, stroke merupakan salah satu penyebab utama kematian dan kecacatan di dunia. Sebagian besar beban stroke berkaitan dengan faktor risiko yang dapat dikendalikan, seperti tekanan darah tinggi, pola makan, merokok, dan kurang aktivitas fisik.",
+    "sourceTitle": "World Stroke Organization · Prevent stroke",
+    "sourceUrl": "https://www.world-stroke.org/world-stroke-day-campaign/prevent-stroke",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "cara-kerja-otak",
+    "title": "Mengapa stroke memengaruhi gerak dan bicara",
+    "text": "Setiap bagian otak mengatur fungsi tertentu, seperti gerakan, bicara, penglihatan, dan keseimbangan. Ketika aliran darah ke suatu bagian otak terganggu, fungsi yang diatur bagian itu ikut terganggu. Karena itu gejala stroke bisa berbeda-beda pada setiap orang.",
+    "sourceTitle": "NHLBI · Stroke",
+    "sourceUrl": "https://www.nhlbi.nih.gov/health/stroke",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "afasia",
+    "title": "Gangguan bicara setelah stroke (afasia)",
+    "text": "Afasia adalah gangguan berbahasa akibat kerusakan otak, misalnya setelah stroke. Penderitanya bisa kesulitan berbicara, memahami ucapan orang lain, membaca, atau menulis. Terapi wicara dapat membantu pemulihan kemampuan berkomunikasi.",
+    "sourceTitle": "NHS · Aphasia",
+    "sourceUrl": "https://www.nhs.uk/conditions/aphasia/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "disfagia",
+    "title": "Gangguan menelan setelah stroke",
+    "text": "Banyak pasien stroke mengalami gangguan menelan atau disfagia. Kondisi ini berisiko membuat makanan atau minuman masuk ke saluran napas. Tenaga kesehatan biasanya memeriksa kemampuan menelan sebelum pasien diberi makan atau minum.",
+    "sourceTitle": "NHS · Swallowing problems",
+    "sourceUrl": "https://www.nhs.uk/conditions/swallowing-problems-dysphagia/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "rehabilitasi",
+    "title": "Rehabilitasi setelah stroke",
+    "text": "Rehabilitasi dimulai sesegera mungkin setelah kondisi pasien stabil. Fisioterapi membantu memulihkan gerak dan keseimbangan, terapi wicara membantu kemampuan bicara dan menelan, dan terapi okupasi membantu pasien kembali melakukan kegiatan sehari-hari.",
+    "sourceTitle": "NHS · Stroke recovery",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/recovery/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "perawatan-rumah",
+    "title": "Merawat pasien stroke di rumah",
+    "text": "Keluarga dapat membantu pemulihan dengan mendampingi latihan yang dianjurkan terapis, menjaga rumah tetap aman agar pasien tidak jatuh, membantu minum obat sesuai jadwal, serta memperhatikan perubahan suasana hati pasien. Kontrol rutin ke dokter tetap diperlukan.",
+    "sourceTitle": "NHS · Stroke recovery",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/recovery/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "emosi-pasca-stroke",
+    "title": "Perubahan emosi setelah stroke",
+    "text": "Setelah stroke, sebagian pasien mengalami perubahan emosi seperti mudah sedih, cemas, atau depresi. Hal ini wajar dan dapat ditangani. Keluarga perlu memperhatikan perubahan suasana hati pasien dan membicarakannya dengan dokter.",
+    "sourceTitle": "NHS · Stroke recovery",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/recovery/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "jenis-pengobatan",
+    "title": "Pengobatan stroke di rumah sakit",
+    "text": "Penanganan stroke bergantung pada jenisnya. Stroke sumbatan dapat ditangani dengan obat penghancur gumpalan atau tindakan mengambil gumpalan bila pasien datang dalam batas waktu tertentu. Stroke perdarahan ditangani dengan mengendalikan perdarahan dan tekanan di otak. Semua keputusan pengobatan diambil oleh dokter.",
+    "sourceTitle": "NHS · Stroke treatment",
+    "sourceUrl": "https://www.nhs.uk/conditions/stroke/treatment/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "tia-tindak-lanjut",
+    "title": "Setelah serangan stroke ringan",
+    "text": "Orang yang mengalami serangan stroke ringan (TIA) perlu segera diperiksa agar penyebabnya ditemukan dan stroke yang lebih besar dapat dicegah. Dokter biasanya mengevaluasi tekanan darah, jantung, dan pembuluh darah, lalu memberikan pengobatan pencegahan.",
+    "sourceTitle": "NHS · Transient ischaemic attack",
+    "sourceUrl": "https://www.nhs.uk/conditions/transient-ischaemic-attack-tia/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "af-gejala",
+    "title": "Mengenali detak jantung tidak teratur",
+    "text": "Fibrilasi atrium dapat menimbulkan jantung berdebar, sesak napas, pusing, atau lelah, tetapi sering juga tanpa gejala. Kondisi ini dapat diketahui melalui pemeriksaan denyut nadi dan rekam jantung. Penanganan dari dokter dapat menurunkan risiko stroke akibat gumpalan darah.",
+    "sourceTitle": "NHS · Atrial fibrillation",
+    "sourceUrl": "https://www.nhs.uk/conditions/atrial-fibrillation/",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "ckg",
+    "title": "Cek Kesehatan Gratis",
+    "text": "Pemerintah menyediakan program Cek Kesehatan Gratis yang mencakup pemeriksaan seperti tekanan darah dan gula darah sesuai kelompok usia. Pemeriksaan ini membantu menemukan faktor risiko stroke sejak dini, sehingga dapat dikendalikan sebelum menimbulkan masalah.",
+    "sourceTitle": "Kementerian Kesehatan RI · Cek Kesehatan Gratis",
+    "sourceUrl": "https://ayosehat.kemkes.go.id/artikel/cek-kesehatan-gratis",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  },
+  {
+    "id": "istirahat-stres",
+    "title": "Istirahat cukup dan kelola stres",
+    "text": "Kurang tidur dan stres berkepanjangan dapat memengaruhi tekanan darah dan kebiasaan hidup, seperti merokok atau pola makan tidak sehat. Tidur cukup sekitar 7 sampai 8 jam dan mengelola stres termasuk dalam langkah CERDIK untuk mencegah stroke.",
+    "sourceTitle": "Kementerian Kesehatan RI · Ayo Sehat",
+    "sourceUrl": "https://ayosehat.kemkes.go.id",
+    "date": "2026-12",
+    "reviewer": "Belum ditinjau tenaga kesehatan"
+  }
+]
