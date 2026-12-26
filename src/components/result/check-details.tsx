@@ -1,5 +1,6 @@
 import { AlertTriangle, CheckCircle2, HelpCircle, MinusCircle } from "lucide-react";
-import type { CheckSession, MeasureStatus } from "@/lib/stroke/types";
+import { SENTENCE_LABELS } from "@/lib/stroke/result-rules";
+import type { CheckSession, MeasureStatus, SpeechResult } from "@/lib/stroke/types";
 import { cn, formatNumber } from "@/lib/utils";
 
 const STATUS_VIEW: Record<MeasureStatus, { icon: typeof CheckCircle2; text: string; className: string }> = {
@@ -28,6 +29,13 @@ function Row({ title, status, detail }: { title: string; status: MeasureStatus; 
 
 const fmt = (value: number | undefined) => (value === undefined ? "-" : formatNumber(value));
 
+function sentenceRow({ sentence, isNewOnset }: SpeechResult): { status: MeasureStatus; detail?: string } {
+  if (!sentence) return { status: "skipped" };
+  if (sentence === "jelas") return { status: "normal", detail: SENTENCE_LABELS.jelas };
+  if (isNewOnset === "tidak") return { status: "normal", detail: `${SENTENCE_LABELS[sentence]}, sudah sejak lama` };
+  return { status: "flagged", detail: SENTENCE_LABELS[sentence] };
+}
+
 type CheckDetailsProps = { session: CheckSession; cameraNotes: string[] };
 
 export function CheckDetails({ session, cameraNotes }: CheckDetailsProps) {
@@ -47,6 +55,7 @@ export function CheckDetails({ session, cameraNotes }: CheckDetailsProps) {
           status={arm.status}
           detail={arm.drift !== undefined ? `Selisih turun lengan ${fmt(arm.drift)}` : arm.note}
         />
+        <Row title="Mengulang kalimat" {...sentenceRow(speech)} />
         <Row
           title="Ucapan “pa-ta-ka”"
           status={speech.pataka.status}

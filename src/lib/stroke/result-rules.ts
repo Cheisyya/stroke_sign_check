@@ -1,4 +1,4 @@
-import type { CheckSession, FamilyQuestionKey } from "@/lib/stroke/types";
+import type { CheckSession, FamilyQuestionKey, SentenceAnswer } from "@/lib/stroke/types";
 
 type Outcome = "danger" | "confirm_speech" | "no_sign";
 
@@ -37,6 +37,13 @@ export const NEW_ONSET_OPTIONS = [
   { value: "tidak_yakin", label: "Tidak yakin" },
 ] as const;
 
+export const SENTENCE_LABELS: Record<SentenceAnswer, string> = {
+  jelas: "Jelas",
+  pelo: "Pelo",
+  tertukar: "Kata tertukar",
+  tidak_bisa: "Tidak bisa bicara",
+};
+
 /**
  * Aturan hasil memakai aturan tetap, bukan AI. Tanda yang dilihat keluarga
  * tidak pernah dibatalkan oleh kamera, dan hitungan suara tidak menentukan
@@ -58,6 +65,11 @@ export function evaluateSession(session: CheckSession): Evaluation {
 
   for (const [key, answer] of Object.entries(family) as [FamilyQuestionKey, boolean | null][]) {
     if (answer) signs.push(FAMILY_QUESTIONS[key].sign);
+  }
+
+  // Pelo atau cadel sejak lama bukan tanda stroke, jadi hanya yang baru muncul yang dihitung.
+  if (speech.sentence && speech.sentence !== "jelas" && confirmedNew) {
+    signs.push(`Saat mengulang kalimat: ${SENTENCE_LABELS[speech.sentence].toLowerCase()}`);
   }
 
   const speechDoubtful = speech.pataka.status === "flagged";

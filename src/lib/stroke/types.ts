@@ -57,8 +57,12 @@ export interface PatakaResult {
 
 export type NewOnsetAnswer = "ya" | "tidak" | "tidak_yakin";
 
+export type SentenceAnswer = "jelas" | "pelo" | "tertukar" | "tidak_bisa";
+
 export interface SpeechResult {
-  /** Ditanyakan di halaman hasil bila hitungan suara meragukan. */
+  /** Penilaian keluarga saat pasien mengulang kalimat; null bila dilewati. */
+  sentence: SentenceAnswer | null;
+  /** Ditanyakan bila kalimatnya tidak jelas, atau di halaman hasil bila hitungan suara meragukan. */
   isNewOnset: NewOnsetAnswer | null;
   pataka: PatakaResult;
 }
