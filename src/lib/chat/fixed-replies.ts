@@ -29,9 +29,15 @@ export const VOICE_CLIPS = {
   diagnosis: FIXED_REPLIES.diagnosis,
   emergency: FIXED_REPLIES.emergency,
   notHeard: FIXED_REPLIES.notHeard,
+  searching1: "Oke, saya cek dulu sebentar ya.",
+  searching2: "Baik, saya carikan sumbernya dulu.",
+  searching3: "Sebentar, saya lihat materinya dulu ya.",
 } as const;
 
 export type VoiceClipId = keyof typeof VOICE_CLIPS;
+
+/** Diputar bergantian saat materi sedang dicari. */
+export const SEARCHING_CLIPS = ["searching1", "searching2", "searching3"] as const satisfies VoiceClipId[];
 
 /** Mencocokkan jawaban tetap dari server dengan rekamannya. */
 export function clipForReply(text: string): VoiceClipId {
