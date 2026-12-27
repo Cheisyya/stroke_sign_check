@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx scripts/check-emergency-filter.ts && tsx scripts/check-live-metrics.ts && tsx scripts/check-speech-rules.ts && tsx scripts/check-calibration.ts && tsx scripts/check-facilities.ts",
+    "test:chat": "tsx scripts/check-chat.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "data:faskes": "tsx scripts/build-faskes.ts",
     "data:embeddings": "tsx scripts/build-embeddings.ts",

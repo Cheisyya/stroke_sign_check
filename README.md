@@ -85,6 +85,7 @@ ekstrak ke `data/raw/`, lalu jalankan script. Hasilnya sudah tersedia di reposit
 
 ```bash
 npm test            # uji kecil rumus, aturan hasil, saringan darurat, kalibrasi, dan faskes
+npm run test:chat   # 30 pertanyaan uji chatbot, butuh server yang sedang berjalan
 npm run lint        # ESLint
 npm run typecheck   # tipe rute Next.js + TypeScript
 npm run build       # build produksi
@@ -170,6 +171,7 @@ tidak pernah mengubah batas di Cek Gejala, walaupun usulannya disetujui.
 - Lokasi hanya dipakai di browser untuk menghitung jarak.
 - Teks dan suara chatbot dikirim ke Gemini; bagian Tanya memberi tahu hal ini dan meminta konfirmasi usia 18+.
 - Database portal hanya menyimpan angka hasil olahan, kelompok data, dan kode acak.
+- Bila pasien menarik izin, petugas menghapus datanya lewat kode acak di portal, bagian Data.
 
 ## Batasan yang diketahui
 
