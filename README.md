@@ -52,7 +52,7 @@ Buka http://localhost:3000. Kamera, mikrofon, dan lokasi hanya bisa dipakai di `
 | `PORTAL_EMAIL`, `PORTAL_PASSWORD` | Mode lokal | Akun portal untuk mode lokal |
 | `PORTAL_SESSION_SECRET` | Mode lokal | Minimal 32 karakter acak untuk menandatangani sesi |
 | `PORTAL_TOTP_SECRET` | Mode lokal | Secret verifikasi dua langkah, dibuat dengan `npm run portal:totp` |
-| `PORTAL_DEMO` | Tidak | Isi `true` untuk peragaan: kode verifikasi tampil di layar dan portal memakai data lokal, bukan Supabase. Jangan dipakai untuk data asli |
+| `PORTAL_DEMO` | Tidak | Isi `true` untuk peragaan: kode verifikasi tampil di layar dan portal memakai data lokal, bukan Supabase. Di server yang tidak bisa menulis berkas (misalnya Vercel), data demo disimpan di memori dan bisa hilang kapan saja. Jangan dipakai untuk data asli |
 | `PORTAL_APPROVAL_CODE` | Ya | Kode verifikasi ulang saat menyetujui batas baru |
 
 Semua kunci hanya dibaca di server dan tidak pernah dikirim ke browser. Mode suara memakai token
@@ -84,6 +84,7 @@ ekstrak ke `data/raw/`, lalu jalankan script. Hasilnya sudah tersedia di reposit
 ### Perintah lain
 
 ```bash
+npm test            # uji kecil rumus, aturan hasil, saringan darurat, kalibrasi, dan faskes
 npm run lint        # ESLint
 npm run typecheck   # tipe rute Next.js + TypeScript
 npm run build       # build produksi
@@ -157,6 +158,10 @@ Semua batas adalah titik awal untuk diuji, bukan standar medis. Aturan hasil ada
 `src/lib/stroke/result-rules.ts`: tanda dari keluarga tidak pernah dibatalkan oleh kamera, dan hitungan
 suara tidak menentukan hasil sendirian.
 
+Di portal, usulan batas dicari untuk keenam ukuran sekaligus karena pasien ditandai bila salah satu saja
+melewati batas. Usulan yang lebih buruk pada data uji ditolak otomatis. Data contoh dihitung terpisah dan
+tidak pernah mengubah batas di Cek Gejala, walaupun usulannya disetujui.
+
 ## Privasi
 
 - Cek gejala, faskes, dan edukasi tidak memakai login dan tidak meminta nama atau NIK.
@@ -173,7 +178,8 @@ suara tidak menentukan hasil sendirian.
 - Materi chatbot belum ditinjau tenaga kesehatan (kolom `reviewer` di `src/content/knowledge/chunks.json`).
 - Di mode suara, kalimat Gemini tidak bisa diperiksa server sebelum terdengar; karena itu transkrip dan
   sumber selalu ditampilkan.
-- Data OSM dibuat sukarelawan, sehingga status IGD dan nomor telepon sering kosong.
+- Data OSM dibuat sukarelawan, sehingga status IGD dan nomor telepon tidak tersedia. Daftar IGD disaring
+  berdasarkan nama; tombol "Cari nomor" membuka Google Maps.
 
 ## Lisensi pihak ketiga
 
