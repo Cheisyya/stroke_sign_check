@@ -14,6 +14,10 @@ const EMERGENCY = [
   "Pandangannya tiba-tiba buram",
   "Kakek lumpuh sebelah",
   "Tiba-tiba sakit kepala hebat",
+  "Tangan kanan saya gabisa digerakin",
+  "Ibu saya jatuh terus gabisa ngomong",
+  "Bapak gak bs jalan barusan",
+  "Bapak ngomongnya ngaco dan mukanya turun sebelah",
 ];
 
 const NOT_EMERGENCY = [
@@ -24,6 +28,7 @@ const NOT_EMERGENCY = [
   "Apa beda otak kiri dan otak kanan?",
   "Ayah saya punya hipertensi, apa risikonya?",
   "Saya merokok, apakah bisa kena stroke?",
+  "Bagaimana agar tekanan darah saya turun?",
   "Obat apa yang boleh diminum ibu saya?",
 ];
 
