@@ -3,7 +3,7 @@ import { BATCH_SIZE, countPending, runCalibration, STABLE_SIZE } from "@/lib/por
 import { generateSampleBatch } from "@/lib/portal/sample-data";
 import { getPortalStore } from "@/lib/portal/store";
 import { getActiveThresholds } from "@/lib/portal/thresholds";
-import type { NewRecording } from "@/lib/portal/types";
+import type { NewRecording, Recording, ThresholdProposal } from "@/lib/portal/types";
 
 const SAMPLE_NOTE = "Dihitung dari data contoh. Kalau disetujui, batas di Cek Gejala tidak berubah.";
 
@@ -64,6 +64,14 @@ export async function addSampleBatch(officer: string) {
   await calibrateIfReady(officer, true);
 }
 
+/** Pasien boleh menarik izinnya (UU PDP Pasal 9). Seluruh angka dan titik geraknya ikut terhapus. */
+export async function withdrawRecording(code: string, officer: string) {
+  const store = getPortalStore();
+  if (!(await store.deleteRecording(code))) return false;
+  await store.addAudit({ officer, action: "Hapus data", detail: `Izin ditarik · kode ${code}` });
+  return true;
+}
+
 export async function decideProposal(id: string, officer: string, approve: boolean) {
   const store = getPortalStore();
   const proposal = (await store.listProposals()).find((p) => p.id === id);
@@ -83,6 +91,15 @@ export async function decideProposal(id: string, officer: string, approve: boole
   return { isSample };
 }
 
+/** Versi 1 adalah batas awal. Persetujuan usulan dari data contoh tidak menambah versi. */
+function thresholdVersions(proposals: ThresholdProposal[], recordings: Recording[]) {
+  const sampleBatches = new Set(recordings.filter((r) => r.isSample).map((r) => r.batchId));
+  const approved = proposals
+    .filter((p) => p.status === "approved" && !sampleBatches.has(p.id))
+    .toSorted((a, b) => (a.decidedAt ?? "").localeCompare(b.decidedAt ?? ""));
+  return Object.fromEntries(approved.map((p, i) => [p.id, i + 2]));
+}
+
 export async function getDashboard() {
   const store = getPortalStore();
   const [recordings, proposals, active, audit] = await Promise.all([
@@ -100,6 +117,7 @@ export async function getDashboard() {
     recordings: recordings.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)),
     proposals,
     active,
+    versions: thresholdVersions(proposals, recordings),
     audit,
     pending: countPending(real),
     totals: { stroke: strokeTotal, nonStroke: nonStrokeTotal },

@@ -66,6 +66,16 @@ export const localStore: PortalStore = {
     return created;
   },
 
+  async deleteRecording(code) {
+    let deleted = false;
+    await update((data) => {
+      const remaining = data.recordings.filter((recording) => recording.code !== code);
+      deleted = remaining.length < data.recordings.length;
+      data.recordings = remaining;
+    });
+    return deleted;
+  },
+
   async assignBatch(recordingIds, batchId) {
     const ids = new Set(recordingIds);
     await update((data) => {

@@ -32,13 +32,13 @@ function ProposalReview({ proposal }: { proposal: ThresholdProposal }) {
   );
 }
 
-function ActiveThresholdsSection({ active }: { active: Dashboard["active"] }) {
+function ActiveThresholdsSection({ active, version }: { active: Dashboard["active"]; version: number }) {
   const approval = active?.approvedBy && active.approvedAt ? active : null;
 
   return (
     <section className="grid gap-5 lg:grid-cols-[20rem_1fr] lg:gap-16">
       <div>
-        <h2 className="text-subtitle">Batas yang berlaku</h2>
+        <h2 className="text-subtitle">Batas yang berlaku, versi {version}</h2>
         <p className="mt-2 leading-relaxed">
           {approval
             ? `Disetujui ${approval.approvedBy}, ${formatDateTime(approval.approvedAt as string)}.`
@@ -52,6 +52,7 @@ function ActiveThresholdsSection({ active }: { active: Dashboard["active"] }) {
 
 export function Overview({ dashboard }: { dashboard: Dashboard }) {
   const { totals, proposals, pending, active, isStable } = dashboard;
+  const version = Object.keys(dashboard.versions).length + 1;
   const waiting = proposals.find((proposal) => proposal.status === "pending");
   const autoRejected = proposals[0]?.status === "auto_rejected" ? proposals[0] : null;
 
@@ -68,7 +69,7 @@ export function Overview({ dashboard }: { dashboard: Dashboard }) {
               <p>Usulan terakhir ditolak otomatis. {autoRejected.note}</p>
             </Notice>
           )}
-          <ActiveThresholdsSection active={active} />
+          <ActiveThresholdsSection active={active} version={version} />
         </>
       )}
 

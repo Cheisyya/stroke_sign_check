@@ -14,6 +14,8 @@ import type {
 export interface PortalStore {
   listRecordings(): Promise<Recording[]>;
   addRecordings(recordings: NewRecording[]): Promise<Recording[]>;
+  /** Mengembalikan false bila kodenya tidak ditemukan. */
+  deleteRecording(code: string): Promise<boolean>;
   assignBatch(recordingIds: string[], batchId: string): Promise<void>;
 
   listProposals(): Promise<ThresholdProposal[]>;

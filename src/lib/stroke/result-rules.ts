@@ -37,6 +37,9 @@ export const NEW_ONSET_OPTIONS = [
   { value: "tidak_yakin", label: "Tidak yakin" },
 ] as const;
 
+/** Tanpa huruf R supaya cadel sejak kecil tidak ikut terdengar sebagai pelo. */
+export const TEST_SENTENCE = "Ibu minum teh hangat pagi ini";
+
 export const SENTENCE_LABELS: Record<SentenceAnswer, string> = {
   jelas: "Jelas",
   pelo: "Pelo",

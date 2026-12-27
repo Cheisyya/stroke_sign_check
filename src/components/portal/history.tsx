@@ -11,9 +11,14 @@ const STATUS_LABEL: Record<ProposalStatus, string> = {
   auto_rejected: "Ditolak otomatis",
 };
 
-type HistoryProps = { proposals: ThresholdProposal[]; audit: AuditEntry[] };
+type HistoryProps = {
+  proposals: ThresholdProposal[];
+  /** Nomor versi per id usulan yang disetujui. */
+  versions: Record<string, number>;
+  audit: AuditEntry[];
+};
 
-export function History({ proposals, audit }: HistoryProps) {
+export function History({ proposals, versions, audit }: HistoryProps) {
   // Usulan yang masih menunggu sudah tampil di Ringkasan.
   const decided = proposals.filter((proposal) => proposal.status !== "pending");
 
@@ -28,7 +33,9 @@ export function History({ proposals, audit }: HistoryProps) {
                 <details className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
                     <span>
-                      <span className="font-medium text-ink">{STATUS_LABEL[proposal.status]}</span>
+                      <span className="font-medium text-ink">
+                        {versions[proposal.id] ? `Versi ${versions[proposal.id]} disetujui` : STATUS_LABEL[proposal.status]}
+                      </span>
                       <span className="block text-sm text-muted sm:ml-3 sm:inline">
                         {formatDateTime(proposal.decidedAt ?? proposal.createdAt)}
                       </span>

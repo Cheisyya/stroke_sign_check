@@ -8,11 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { useTimedRecording } from "@/hooks/use-timed-recording";
 import { isStreamLive, mediaErrorMessage, requestMicrophone } from "@/lib/media-access";
-import { NEW_ONSET_OPTIONS, SENTENCE_LABELS } from "@/lib/stroke/result-rules";
+import { NEW_ONSET_OPTIONS, SENTENCE_LABELS, TEST_SENTENCE } from "@/lib/stroke/result-rules";
 import type { NewOnsetAnswer, SentenceAnswer, SpeechResult } from "@/lib/stroke/types";
-
-/** Tanpa huruf R supaya cadel sejak kecil tidak ikut terdengar sebagai pelo. */
-const SENTENCE = "Ibu minum teh hangat pagi ini";
 
 const RECORDING_MS = 6000;
 
@@ -95,7 +92,7 @@ export function SentenceStep({ audio, onAudioReady, onComplete }: SentenceStepPr
     >
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
         <div className="grid min-h-44 place-items-center rounded-panel deep-gradient p-6 text-center text-white sm:min-h-64">
-          <p className="text-title">“{SENTENCE}”</p>
+          <p className="text-title">“{TEST_SENTENCE}”</p>
         </div>
         <div className="space-y-6 self-center">
           <div className="space-y-3">

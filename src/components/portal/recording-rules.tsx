@@ -1,7 +1,27 @@
+import { AudioLines, MessageCircle } from "lucide-react";
+import { ArmsExample, FaceExample } from "@/components/check/illustrations";
+import { TEST_SENTENCE } from "@/lib/stroke/result-rules";
+
 const MOVEMENTS = [
-  "Wajah diam, lalu tersenyum memperlihatkan gigi.",
-  "Kedua lengan lurus ke depan selama 10 detik.",
-  "Mengucapkan “pa-ta-ka” berulang selama 5 detik.",
+  {
+    text: "Wajah diam, lalu tersenyum memperlihatkan gigi.",
+    example: (
+      <>
+        <FaceExample expression="neutral" />
+        <FaceExample expression="smile" />
+      </>
+    ),
+  },
+  { text: "Kedua lengan lurus ke depan selama 10 detik, bahu sampai pergelangan terlihat.", example: <ArmsExample /> },
+  {
+    text: `Mengulang kalimat “${TEST_SENTENCE}”, lalu mengucapkan “pa-ta-ka” berulang selama 5 detik.`,
+    example: (
+      <>
+        <MessageCircle className="size-8 text-brand-strong" />
+        <AudioLines className="size-8 text-brand-strong" />
+      </>
+    ),
+  },
 ];
 
 const RULES = [
@@ -17,11 +37,17 @@ export function RecordingRules() {
   return (
     <section>
       <h2 className="text-subtitle">Isi video, sekitar 35 detik</h2>
-      <ol className="mt-4 space-y-3 text-[15px] leading-relaxed">
-        {MOVEMENTS.map((movement, index) => (
-          <li key={movement} className="flex gap-3">
-            <span className="font-semibold text-brand-strong tabular-nums">{index + 1}</span>
-            {movement}
+      <ol className="mt-4 space-y-4 text-[15px] leading-relaxed">
+        {MOVEMENTS.map(({ text, example }, index) => (
+          <li key={text} className="flex items-center gap-3">
+            <span className="w-3 shrink-0 font-semibold text-brand-strong tabular-nums">{index + 1}</span>
+            <div
+              aria-hidden="true"
+              className="flex h-16 w-28 shrink-0 items-center justify-center gap-1 rounded-2xl bg-brand-soft p-2"
+            >
+              {example}
+            </div>
+            <p>{text}</p>
           </li>
         ))}
       </ol>

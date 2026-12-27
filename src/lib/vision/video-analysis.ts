@@ -4,6 +4,7 @@ import { isMostlyStraight, type HeadPose } from "@/lib/stroke/head-pose";
 import { evaluatePataka, PATAKA_DURATION_MS, rmsToDecibel } from "@/lib/stroke/speech-metrics";
 import type { Thresholds } from "@/lib/stroke/thresholds";
 import type { FaceFrame, LoudnessSample, PoseFrame } from "@/lib/stroke/types";
+import { measureBrightness, MIN_BRIGHTNESS } from "@/lib/vision/brightness";
 import type { VideoAnalysis, VideoSegments } from "@/lib/vision/video-segments";
 import { detectFace, detectPose, loadVisionTask } from "@/lib/vision/vision-client";
 
@@ -88,8 +89,10 @@ export async function analyzeVideo(
 
     const faceFrames: FaceFrame[] = [];
     const headPoses: (HeadPose | null)[] = [];
+    let brightness = 0;
     for (const time of smileTimes) {
       await seek(video, time);
+      brightness += measureBrightness(video) / smileTimes.length;
       const elapsed = (time - segments.smileStart) * 1000;
       const reading = await detectFace(video, elapsed);
       if (reading.frame) faceFrames.push(reading.frame);
@@ -97,6 +100,10 @@ export async function analyzeVideo(
       onProgress((++step / totalSteps) * 100);
     }
 
+    // Diperiksa sebelum arah kepala karena wajah di video gelap sering tidak terbaca.
+    if (brightness < MIN_BRIGHTNESS) {
+      return { ok: false, reason: "Video terlalu gelap. Tambah cahaya dari depan wajah, lalu rekam ulang." };
+    }
     if (!isMostlyStraight(headPoses)) {
       return { ok: false, reason: "Arah kepala lebih dari sekitar 10° atau wajah tidak terlihat. Rekam ulang." };
     }
