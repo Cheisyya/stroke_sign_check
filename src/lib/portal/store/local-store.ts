@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { isPortalDemo } from "@/lib/portal/mode";
 import type { PortalStore } from "@/lib/portal/store/portal-store";
 import type { ActiveThresholds, AuditEntry, Recording, ThresholdProposal } from "@/lib/portal/types";
 
@@ -15,7 +16,14 @@ interface LocalData {
 const DATA_FILE = path.join(process.cwd(), ".data", "portal.json");
 const EMPTY: LocalData = { recordings: [], proposals: [], active: null, audit: [] };
 
+/**
+ * Server seperti Vercel tidak mengizinkan menulis berkas. Di mode demo, data disimpan di memori.
+ * shortcut: hilang saat server dimulai ulang dan tidak dibagi antar-instance, pakai Supabase untuk data asli.
+ */
+const memory = globalThis as typeof globalThis & { portalDemoData?: LocalData };
+
 async function load(): Promise<LocalData> {
+  if (memory.portalDemoData) return structuredClone(memory.portalDemoData);
   try {
     return { ...EMPTY, ...JSON.parse(await readFile(DATA_FILE, "utf-8")) };
   } catch {
@@ -24,8 +32,17 @@ async function load(): Promise<LocalData> {
 }
 
 async function save(data: LocalData) {
-  await mkdir(path.dirname(DATA_FILE), { recursive: true });
-  await writeFile(DATA_FILE, JSON.stringify(data, null, 2));
+  if (memory.portalDemoData) {
+    memory.portalDemoData = data;
+    return;
+  }
+  try {
+    await mkdir(path.dirname(DATA_FILE), { recursive: true });
+    await writeFile(DATA_FILE, JSON.stringify(data, null, 2));
+  } catch (error) {
+    if (!isPortalDemo()) throw error;
+    memory.portalDemoData = data;
+  }
 }
 
 async function update(mutate: (data: LocalData) => void) {
@@ -47,6 +64,16 @@ export const localStore: PortalStore = {
     const created = inputs.map((input) => ({ ...input, id: randomUUID(), batchId: null, createdAt: now() }));
     await update((data) => data.recordings.push(...created));
     return created;
+  },
+
+  async deleteRecording(code) {
+    let deleted = false;
+    await update((data) => {
+      const remaining = data.recordings.filter((recording) => recording.code !== code);
+      deleted = remaining.length < data.recordings.length;
+      data.recordings = remaining;
+    });
+    return deleted;
   },
 
   async assignBatch(recordingIds, batchId) {

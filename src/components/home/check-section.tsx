@@ -27,7 +27,7 @@ const CHECKS = [
   {
     title: "Bicara",
     time: "15 detik",
-    text: "Pasien mengucapkan “pa-ta-ka” berulang selama 5 detik. Sistem menghitung kecepatan dan jedanya.",
+    text: "Pasien mengulang satu kalimat, lalu mengucapkan “pa-ta-ka” selama 5 detik. Anda menilai kejelasannya, sistem menghitung kecepatan dan jedanya.",
     photo: PHOTOS.conversation,
     position: "object-[50%_15%]",
   },

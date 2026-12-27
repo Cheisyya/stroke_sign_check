@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Navigation, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Check, Copy, ExternalLink, Navigation, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { KIND_LABEL, routeUrl, type NearbyFacility } from "@/lib/geo/facilities";
+import { detailUrl, KIND_LABEL, routeUrl, type NearbyFacility } from "@/lib/geo/facilities";
 import { formatDistance } from "@/lib/geo/haversine";
 import { cn } from "@/lib/utils";
 
@@ -65,7 +65,16 @@ export function FacilityList({ facilities }: { facilities: NearbyFacility[] }) {
                   Rute
                 </a>
               </Button>
-              {facility.phone && <CopyPhoneButton phone={facility.phone} />}
+              {facility.phone ? (
+                <CopyPhoneButton phone={facility.phone} />
+              ) : (
+                <Button asChild variant="secondary" size="sm">
+                  <a href={detailUrl(facility)} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink />
+                    Cari nomor
+                  </a>
+                </Button>
+              )}
             </div>
           </div>
         </li>

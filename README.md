@@ -5,6 +5,28 @@ Dibuat untuk **IT Competition 2026** cabang Web Development, subtema **Perkemban
 
 > Stroke Sign Check adalah alat edukasi dan pemandu, **bukan alat diagnosis**.
 
+## Tampilan
+
+![Beranda Stroke Sign Check](docs/preview/beranda.webp)
+
+| Cek senyum lewat kamera | Hasil pemeriksaan |
+| --- | --- |
+| ![Titik wajah dan gerak bibir terbaca saat pasien tersenyum](docs/preview/cek.webp) | ![Hasil berisi tanda bahaya, nomor 119, dan catatan untuk petugas IGD](docs/preview/hasil.webp) |
+| **Cari IGD terdekat** | **Edukasi dan pencegahan** |
+| ![Lima IGD terdekat dalam daftar dan peta](docs/preview/faskes.webp) | ![Materi tanda stroke SeGeRa Ke RS](docs/preview/edukasi.webp) |
+| **Tanya Stroke** | **Portal Data Klinis** |
+| ![Jawaban chatbot beserta tautan sumbernya](docs/preview/tanya.webp) | ![Perbandingan batas lama dan usulan di portal](docs/preview/portal.webp) |
+
+Di HP:
+
+<p>
+  <img src="docs/preview/hp-beranda.webp" alt="Beranda di HP" width="32%">
+  <img src="docs/preview/hp-cek.webp" alt="Langkah pertama cek gejala di HP" width="32%">
+  <img src="docs/preview/hp-hasil.webp" alt="Hasil pemeriksaan di HP" width="32%">
+</p>
+
+Hasil pemeriksaan dan data portal di gambar adalah contoh, bukan data pasien.
+
 ## Fitur
 
 Halaman utama (`/`) memuat Faskes, Edukasi, dan Tanya Stroke dalam satu halaman. Pemeriksaan gejala dan
@@ -52,7 +74,7 @@ Buka http://localhost:3000. Kamera, mikrofon, dan lokasi hanya bisa dipakai di `
 | `PORTAL_EMAIL`, `PORTAL_PASSWORD` | Mode lokal | Akun portal untuk mode lokal |
 | `PORTAL_SESSION_SECRET` | Mode lokal | Minimal 32 karakter acak untuk menandatangani sesi |
 | `PORTAL_TOTP_SECRET` | Mode lokal | Secret verifikasi dua langkah, dibuat dengan `npm run portal:totp` |
-| `PORTAL_DEMO` | Tidak | Isi `true` untuk peragaan: kode verifikasi tampil di layar dan portal memakai data lokal, bukan Supabase. Jangan dipakai untuk data asli |
+| `PORTAL_DEMO` | Tidak | Isi `true` untuk peragaan: kode verifikasi tampil di layar dan portal memakai data lokal, bukan Supabase. Di server yang tidak bisa menulis berkas (misalnya Vercel), data demo disimpan di memori dan bisa hilang kapan saja. Jangan dipakai untuk data asli |
 | `PORTAL_APPROVAL_CODE` | Ya | Kode verifikasi ulang saat menyetujui batas baru |
 
 Semua kunci hanya dibaca di server dan tidak pernah dikirim ke browser. Mode suara memakai token
@@ -84,6 +106,8 @@ ekstrak ke `data/raw/`, lalu jalankan script. Hasilnya sudah tersedia di reposit
 ### Perintah lain
 
 ```bash
+npm test            # uji kecil rumus, aturan hasil, saringan darurat, kalibrasi, dan faskes
+npm run test:chat   # 30 pertanyaan uji chatbot, butuh server yang sedang berjalan
 npm run lint        # ESLint
 npm run typecheck   # tipe rute Next.js + TypeScript
 npm run build       # build produksi
@@ -124,7 +148,7 @@ src/
 └── proxy.ts              Portal wajib login; petugas yang belum keluar selalu kembali ke portal
 ```
 
-Di luar `src/`: `public/` berisi data faskes dan model, `scripts/` berisi script data, dan
+Di luar `src/`: `public/` berisi data faskes dan model, `docs/preview/` berisi gambar README, `scripts/` berisi script data, dan
 `supabase/schema.sql` berisi skema database.
 
 ## Gaya tampilan
@@ -157,6 +181,10 @@ Semua batas adalah titik awal untuk diuji, bukan standar medis. Aturan hasil ada
 `src/lib/stroke/result-rules.ts`: tanda dari keluarga tidak pernah dibatalkan oleh kamera, dan hitungan
 suara tidak menentukan hasil sendirian.
 
+Di portal, usulan batas dicari untuk keenam ukuran sekaligus karena pasien ditandai bila salah satu saja
+melewati batas. Usulan yang lebih buruk pada data uji ditolak otomatis. Data contoh dihitung terpisah dan
+tidak pernah mengubah batas di Cek Gejala, walaupun usulannya disetujui.
+
 ## Privasi
 
 - Cek gejala, faskes, dan edukasi tidak memakai login dan tidak meminta nama atau NIK.
@@ -165,6 +193,7 @@ suara tidak menentukan hasil sendirian.
 - Lokasi hanya dipakai di browser untuk menghitung jarak.
 - Teks dan suara chatbot dikirim ke Gemini; bagian Tanya memberi tahu hal ini dan meminta konfirmasi usia 18+.
 - Database portal hanya menyimpan angka hasil olahan, kelompok data, dan kode acak.
+- Bila pasien menarik izin, petugas menghapus datanya lewat kode acak di portal, bagian Data.
 
 ## Batasan yang diketahui
 
@@ -173,7 +202,8 @@ suara tidak menentukan hasil sendirian.
 - Materi chatbot belum ditinjau tenaga kesehatan (kolom `reviewer` di `src/content/knowledge/chunks.json`).
 - Di mode suara, kalimat Gemini tidak bisa diperiksa server sebelum terdengar; karena itu transkrip dan
   sumber selalu ditampilkan.
-- Data OSM dibuat sukarelawan, sehingga status IGD dan nomor telepon sering kosong.
+- Data OSM dibuat sukarelawan, sehingga status IGD dan nomor telepon tidak tersedia. Daftar IGD disaring
+  berdasarkan nama; tombol "Cari nomor" membuka Google Maps.
 
 ## Lisensi pihak ketiga
 

@@ -80,6 +80,12 @@ export const supabaseStore: PortalStore = {
     return (rows as Row[]).map(toRecording);
   },
 
+  async deleteRecording(code) {
+    const client = await db();
+    const rows = unwrap(await client.from("recordings").delete().eq("code", code).select("id"));
+    return (rows as Row[]).length > 0;
+  },
+
   async assignBatch(recordingIds, batchId) {
     const client = await db();
     unwrap(await client.from("recordings").update({ batch_id: batchId }).in("id", recordingIds));

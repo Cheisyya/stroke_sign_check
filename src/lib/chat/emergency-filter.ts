@@ -5,7 +5,7 @@ import { normalize } from "@/lib/chat/text";
  * pengguna dalam keadaan darurat tidak perlu menunggu jawaban AI.
  * Dianggap darurat bila ada gejala dan tanda bahwa gejala itu sedang terjadi.
  */
-const NOT = "(tidak|tak|gak|ga|nggak|ngga|enggak)";
+const NOT = "(tidak|tdk|tak|gak|ga|gk|nggak|ngga|enggak|engga)";
 const WEAK = "(lemas|lemah|lumpuh|kebas|kesemutan|mati rasa|baal)";
 const SIDE = "(sebelah|separuh|satu sisi|kiri|kanan)(nya)?";
 
@@ -14,13 +14,13 @@ const SYMPTOM_PATTERNS = [
   /\bcadel\b/,
   /\bmencong\b/,
   /\bperot\b/,
-  /\b(mulut|bibir|wajah|muka|senyum)(nya|ku)?\b.*\b(miring|tidak simetris)\b/,
+  /\b(mulut|bibir|wajah|muka|senyum)(nya|ku)?\b.*\b(miring|turun|tidak simetris)\b/,
   new RegExp(`\\b${WEAK}\\b.*\\b${SIDE}\\b`),
   new RegExp(`\\b${SIDE}\\b.*\\b${WEAK}\\b`),
   /\b(sebelah|separuh)\b.*\b(badan|tubuh|wajah|muka|tangan|kaki)\b/,
-  new RegExp(`\\b${NOT} bisa (bicara|ngomong|bergerak|gerak|digerakkan|digerakin|diangkat|jalan|berdiri)\\b`),
+  new RegExp(`\\b${NOT} ?(bisa|bs) (bicara|ngomong|bergerak|gerak|digerakkan|digerakin|diangkat|jalan|berdiri)\\b`),
   /\b(susah|sulit) (bicara|ngomong|digerakkan|digerakin|diangkat)\b/,
-  new RegExp(`\\b(bicara|ngomong|omongan|ucapan)(nya)?\\b.*\\b${NOT} jelas\\b`),
+  new RegExp(`\\b(bicara|ngomong|omongan|ucapan)(nya)?\\b.*\\b(${NOT} jelas|ngaco|kacau)\\b`),
   /\b(pingsan|tidak sadar|tak sadarkan diri)\b/,
   /\bsakit kepala (hebat|parah|luar biasa)\b/,
   /\b(pandangan|penglihatan)(nya|ku)?\b.*\b(gelap|kabur|buram|ganda)\b/,

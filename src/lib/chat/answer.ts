@@ -9,8 +9,10 @@ import type { ChatReply, ChatSource } from "@/lib/chat/types";
 /** Pertanyaan lanjutan dibaca bersama beberapa pesan sebelumnya supaya tidak salah ditolak. */
 const CONTEXT_TURNS = 4;
 const CITATION_PATTERN = /\[S(\d+)\]/g;
+/** Gemini kadang menggabungkan sumber, misalnya [S1, S2]. */
+const GROUPED_CITATION_PATTERN = /\[S\d+(?:\s*,\s*S\d+)+\]/g;
 
-const DIAGNOSIS_HINTS = /\b(obat|dosis|resep|minum apa|diagnosa|diagnosis|apakah saya (kena|terkena|mengalami))\b/;
+const DIAGNOSIS_HINTS = /\b(obat|dosis|resep dokter|minum apa|diagnosa|diagnosis|(apakah|berarti|artinya) (saya|aku) (kena|terkena|mengalami|mau|akan))\b/;
 const STROKE_HINTS =
   /\b(stroke|strok|pelo|mencong|lumpuh|kebas|tia|otak|gejala|tanda|serangan|igd|119|hipertensi|tekanan darah|darah tinggi|gula darah|diabetes|kolesterol|rokok|merokok|olahraga|aktivitas fisik|garam|cerdik|mencegah|pencegahan|faktor risiko|pemulihan|rehabilitasi|jantung)\b/;
 
@@ -49,6 +51,7 @@ function attachSources(answer: string, matches: RetrievedChunk[]): ChatReply | n
 
   const cited = new Set<number>();
   const cleaned = answer
+    .replace(GROUPED_CITATION_PATTERN, (group) => group.replace(/\s*,\s*/g, "]["))
     .replace(CITATION_PATTERN, (marker, number: string) => {
       const index = Number(number) - 1;
       if (index < 0 || index >= matches.length) return "";

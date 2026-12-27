@@ -9,6 +9,7 @@ import { RecordingForm } from "@/components/portal/recording-form";
 import { RecordingRules } from "@/components/portal/recording-rules";
 import { RecordingsTable } from "@/components/portal/recordings-table";
 import { SampleDataForm } from "@/components/portal/sample-data-form";
+import { WithdrawForm } from "@/components/portal/withdraw-form";
 import { Button } from "@/components/ui/button";
 import { requirePortalSession } from "@/lib/portal/auth";
 import { getDashboard } from "@/lib/portal/service";
@@ -42,8 +43,13 @@ export default async function PortalPage({ searchParams }: PortalPageProps) {
   const content: Record<PortalView, React.ReactNode> = {
     ringkasan: <Overview dashboard={dashboard} />,
     tambah: <AddData />,
-    data: <RecordingsTable recordings={dashboard.recordings} storageLabel={storageLabel} />,
-    riwayat: <History proposals={dashboard.proposals} audit={dashboard.audit} />,
+    data: (
+      <div className="space-y-12">
+        <RecordingsTable recordings={dashboard.recordings} storageLabel={storageLabel} />
+        <WithdrawForm />
+      </div>
+    ),
+    riwayat: <History proposals={dashboard.proposals} versions={dashboard.versions} audit={dashboard.audit} />,
   };
 
   return (

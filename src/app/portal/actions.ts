@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requirePortalSession, signOut, verifyApprovalCode } from "@/lib/portal/auth";
-import { addRecording, addSampleBatch, decideProposal } from "@/lib/portal/service";
+import { addRecording, addSampleBatch, decideProposal, withdrawRecording } from "@/lib/portal/service";
 
 export interface ActionState {
   error: string | null;
@@ -86,6 +86,23 @@ export async function addSampleDataAction(): Promise<ActionState> {
   return { error: null, success: "50 data contoh ditambahkan." };
 }
 
+const withdrawSchema = z.object({
+  code: z.string().trim().toUpperCase().min(1, "Kode data wajib diisi.").max(40),
+  officer: officerSchema,
+});
+
+export async function withdrawRecordingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requirePortalSession();
+  const parsed = withdrawSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { error: parsed.error.issues[0].message, success: null };
+
+  const { code, officer } = parsed.data;
+  if (!(await withdrawRecording(code, officer))) return { error: `Kode ${code} tidak ditemukan.`, success: null };
+
+  revalidatePath("/portal");
+  return { error: null, success: `Data ${code} sudah dihapus.` };
+}
+
 const decisionSchema = z.object({
   proposalId: z.uuid(),
   officer: officerSchema,
@@ -104,14 +121,19 @@ export async function decideProposalAction(_prev: ActionState, formData: FormDat
     return { error: "Kode verifikasi salah.", success: null };
   }
 
+  let isSample: boolean;
   try {
-    await decideProposal(proposalId, officer, approve);
+    ({ isSample } = await decideProposal(proposalId, officer, approve));
   } catch (error) {
     return { error: (error as Error).message, success: null };
   }
 
   revalidatePath("/portal");
-  return { error: null, success: approve ? "Batas baru disetujui dan berlaku." : "Usulan ditolak." };
+  if (!approve) return { error: null, success: "Usulan ditolak." };
+  return {
+    error: null,
+    success: isSample ? "Usulan data contoh disetujui. Batas di Cek Gejala tidak berubah." : "Batas baru disetujui dan berlaku.",
+  };
 }
 
 export async function signOutAction() {

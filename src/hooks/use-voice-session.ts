@@ -6,7 +6,7 @@ import { startMicrophoneStream } from "@/lib/audio/microphone-stream";
 import { floatToPcm16Base64, pcm16Base64ToFloat } from "@/lib/audio/pcm";
 import { PcmPlayer } from "@/lib/audio/pcm-player";
 import { isEmergencyMessage } from "@/lib/chat/emergency-filter";
-import { clipForReply, FIXED_REPLIES } from "@/lib/chat/fixed-replies";
+import { clipForReply, FIXED_REPLIES, SEARCHING_CLIPS } from "@/lib/chat/fixed-replies";
 import type { ChatReply, ChatSource } from "@/lib/chat/types";
 import { LIVE_CONFIG, LIVE_MODEL, SEARCH_TOOL_NAME, VOICE_SESSION_LIMIT_MS } from "@/lib/chat/voice-config";
 
@@ -60,6 +60,7 @@ export function useVoiceSession() {
   const turnRef = useRef<Turn>(newTurn());
   const entriesRef = useRef<ChatEntry[]>([]);
   const searchRef = useRef<AbortController | null>(null);
+  const searchCountRef = useRef(0);
 
   /** Menambah pesan, atau memperbarui pesan ber-id sama saat jawabannya masih berjalan. */
   const saveEntry = useCallback((entry: ChatEntry) => {
@@ -75,6 +76,7 @@ export function useVoiceSession() {
   const cancelSearch = useCallback(() => {
     searchRef.current?.abort();
     searchRef.current = null;
+    stopClip();
     setIsSearching(false);
   }, []);
 
@@ -113,6 +115,7 @@ export function useVoiceSession() {
       turn.searched = true;
       setIsSearching(true);
       commitUserText();
+      const searchingClip = playClip(SEARCHING_CLIPS[searchCountRef.current++ % SEARCHING_CLIPS.length]);
 
       const question = String(call.args?.pertanyaan ?? "") || turn.userText;
       const history = entriesRef.current
@@ -133,6 +136,9 @@ export function useVoiceSession() {
         if (search.signal.aborted) return;
         result = { passed: false, reply: { kind: "fixed", text: FIXED_REPLIES.noSource, sources: [] } };
       }
+      // Jawaban menunggu kalimat "saya cek dulu" selesai supaya suaranya tidak bertumpuk, kecuali darurat.
+      if (result.passed || result.reply.kind !== "emergency") await searchingClip;
+      if (search.signal.aborted) return;
       setIsSearching(false);
 
       if (result.passed) {
