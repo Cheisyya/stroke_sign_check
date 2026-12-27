@@ -1,4 +1,4 @@
-import { isFlagged, THRESHOLD_INFO, type ThresholdKey, type Thresholds } from "@/lib/stroke/thresholds";
+import { isFlagged, type ThresholdKey, type Thresholds } from "@/lib/stroke/thresholds";
 import type { DetectionRates, Recording, RecordingMetrics } from "@/lib/portal/types";
 
 /** Setiap kartu input butuh 25 video valid baru sebelum perhitungan otomatis. */
@@ -7,6 +7,7 @@ export const BATCH_SIZE = 25;
 export const STABLE_SIZE = 100;
 const TRAIN_SHARE = 0.7;
 const MIN_PER_GROUP = 5;
+const MAX_ROUNDS = 5;
 
 const METRIC_FOR: Record<ThresholdKey, keyof RecordingMetrics> = {
   smmMin: "smm",
@@ -61,35 +62,51 @@ function splitTrainTest(recordings: Recording[]) {
   return { train, test };
 }
 
-/**
- * Mencari batas satu ukuran yang memaksimalkan indeks Youden
- * (sensitivitas + spesifisitas - 1) pada data hitung.
- */
-function bestThreshold(key: ThresholdKey, train: Recording[], fallback: number) {
-  const metric = METRIC_FOR[key];
-  const strokeValues = train.filter((r) => r.group === "stroke").map((r) => r.metrics[metric]);
-  const otherValues = train.filter((r) => r.group === "non_stroke").map((r) => r.metrics[metric]);
-  if (strokeValues.length < MIN_PER_GROUP || otherValues.length < MIN_PER_GROUP) return fallback;
-
-  const below = THRESHOLD_INFO[key].direction === "below";
-  const sorted = [...new Set([...strokeValues, ...otherValues])].sort((a, b) => a - b);
-  const candidates = sorted.slice(1).map((value, i) => (value + sorted[i]) / 2);
-
-  let best = { value: fallback, score: -Infinity };
-  for (const candidate of candidates) {
-    const flag = (value: number) => (below ? value < candidate : value > candidate);
-    const sensitivity = share(strokeValues.filter(flag).length, strokeValues.length);
-    const specificity = 1 - share(otherValues.filter(flag).length, otherValues.length);
-    const score = sensitivity + specificity - 1;
-    if (score > best.score) best = { value: candidate, score };
-  }
-  return Number(best.value.toFixed(key === "patakaMin" || key === "irregularityMax" ? 1 : 3));
+/** Titik tengah antarnilai yang berdekatan, supaya batas tidak menempel pada satu rekaman. */
+function candidateLimits(key: ThresholdKey, train: Recording[]) {
+  const sorted = [...new Set(train.map((r) => r.metrics[METRIC_FOR[key]]))].sort((a, b) => a - b);
+  const digits = key === "patakaMin" || key === "irregularityMax" ? 1 : 3;
+  return sorted.slice(1).map((value, i) => Number(((value + sorted[i]) / 2).toFixed(digits)));
 }
 
+/**
+ * Mencari batas yang memaksimalkan indeks Youden (sensitivitas + spesifisitas - 1)
+ * dari aturan gabungan. Seseorang ditandai bila salah satu ukuran melewati batas,
+ * jadi tiap batas dinilai bersama batas lainnya, bukan sendiri-sendiri. Usulan yang
+ * mengurangi deteksi pasien stroke pada data hitung dilewati.
+ * shortcut: waktunya kuadrat terhadap jumlah data, ganti pencarian bila data sudah ribuan.
+ */
 function proposeThresholds(train: Recording[], current: Thresholds): Thresholds {
-  const proposed = { ...current };
-  for (const key of THRESHOLD_KEYS) proposed[key] = bestThreshold(key, train, current[key]);
-  return proposed;
+  const strokeCount = train.filter((r) => r.group === "stroke").length;
+  if (strokeCount < MIN_PER_GROUP || train.length - strokeCount < MIN_PER_GROUP) return current;
+
+  const candidates = THRESHOLD_KEYS.map((key) => ({ key, limits: candidateLimits(key, train) }));
+  const currentRates = detectionRates(train, current);
+  let best = { thresholds: current, score: currentRates.strokeDetected - currentRates.nonStrokeFlagged };
+
+  for (let round = 0; round < MAX_ROUNDS; round++) {
+    const scoreBefore = best.score;
+    for (const { key, limits } of candidates) {
+      for (const limit of limits) {
+        const thresholds = { ...best.thresholds, [key]: limit };
+        const rates = detectionRates(train, thresholds);
+        const score = rates.strokeDetected - rates.nonStrokeFlagged;
+        if (rates.strokeDetected >= currentRates.strokeDetected && score > best.score) best = { thresholds, score };
+      }
+    }
+    if (best.score === scoreBefore) break;
+  }
+  return best.thresholds;
+}
+
+/** Alasan usulan ditolak otomatis, atau null bila layak diperiksa petugas. */
+function rejectionReason(current: DetectionRates, proposed: DetectionRates) {
+  if (proposed.strokeDetected < current.strokeDetected) return "pasien stroke yang terdeteksi berkurang";
+  const detectsMore = proposed.strokeDetected > current.strokeDetected;
+  if (!detectsMore && proposed.nonStrokeFlagged > current.nonStrokeFlagged) {
+    return "orang tanpa stroke yang salah ditandai bertambah, tanpa tambahan deteksi";
+  }
+  return null;
 }
 
 interface CalibrationResult {
@@ -103,23 +120,22 @@ interface CalibrationResult {
 
 /**
  * Usulan batas dihitung dari gabungan data lama dan baru, lalu batas lama dan
- * usulan diuji pada data uji yang sama. Usulan ditolak otomatis bila pasien
- * stroke yang terdeteksi berkurang.
+ * usulan diuji pada data uji yang sama. Usulan yang lebih buruk ditolak otomatis.
  */
 export function runCalibration(recordings: Recording[], current: Thresholds): CalibrationResult {
   const { train, test } = splitTrainTest(recordings);
   const proposed = proposeThresholds(train, current);
   const currentRates = detectionRates(test, current);
   const proposedRates = detectionRates(test, proposed);
-  const autoRejected = proposedRates.strokeDetected < currentRates.strokeDetected;
+  const reason = rejectionReason(currentRates, proposedRates);
 
   return {
     proposed,
     currentRates,
     proposedRates,
     trainSize: train.length,
-    autoRejected,
-    note: autoRejected ? "Ditolak otomatis: pasien stroke yang terdeteksi berkurang." : null,
+    autoRejected: reason !== null,
+    note: reason && `Ditolak otomatis: ${reason}.`,
   };
 }
 

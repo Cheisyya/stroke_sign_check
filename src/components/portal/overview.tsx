@@ -21,6 +21,7 @@ function ProposalReview({ proposal }: { proposal: ThresholdProposal }) {
           Dihitung dari {proposal.trainSize} data, lalu diuji pada {proposal.proposedRates.testSize} data lain yang tidak
           ikut dihitung.
         </p>
+        {proposal.note && <p className="mt-2 max-w-2xl font-medium text-ink">{proposal.note}</p>}
       </div>
       <RateComparison before={proposal.currentRates} after={proposal.proposedRates} />
       <div className="grid gap-9 lg:grid-cols-[1fr_22rem] lg:items-start lg:gap-14">
@@ -75,7 +76,7 @@ export function Overview({ dashboard }: { dashboard: Dashboard }) {
         <Notice tone="caution">
           <AlertTriangle />
           <p>
-            <strong className="font-semibold">Data masih sedikit, hasil belum stabil.</strong> Tersimpan {totals.stroke}{" "}
+            <strong className="font-semibold">Data masih sedikit, hasil belum stabil.</strong> Data asli: {totals.stroke}{" "}
             pasien stroke dan {totals.nonStroke} orang tanpa stroke, dari target {STABLE_SIZE} + {STABLE_SIZE}.
           </p>
         </Notice>

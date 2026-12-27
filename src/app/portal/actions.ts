@@ -104,14 +104,19 @@ export async function decideProposalAction(_prev: ActionState, formData: FormDat
     return { error: "Kode verifikasi salah.", success: null };
   }
 
+  let isSample: boolean;
   try {
-    await decideProposal(proposalId, officer, approve);
+    ({ isSample } = await decideProposal(proposalId, officer, approve));
   } catch (error) {
     return { error: (error as Error).message, success: null };
   }
 
   revalidatePath("/portal");
-  return { error: null, success: approve ? "Batas baru disetujui dan berlaku." : "Usulan ditolak." };
+  if (!approve) return { error: null, success: "Usulan ditolak." };
+  return {
+    error: null,
+    success: isSample ? "Usulan data contoh disetujui. Batas di Cek Gejala tidak berubah." : "Batas baru disetujui dan berlaku.",
+  };
 }
 
 export async function signOutAction() {
