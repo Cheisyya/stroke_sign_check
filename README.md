@@ -5,6 +5,28 @@ Dibuat untuk **IT Competition 2026** cabang Web Development, subtema **Perkemban
 
 > Stroke Sign Check adalah alat edukasi dan pemandu, **bukan alat diagnosis**.
 
+## Tampilan
+
+![Beranda Stroke Sign Check](docs/preview/beranda.webp)
+
+| Cek senyum lewat kamera | Hasil pemeriksaan |
+| --- | --- |
+| ![Titik wajah dan gerak bibir terbaca saat pasien tersenyum](docs/preview/cek.webp) | ![Hasil berisi tanda bahaya, nomor 119, dan catatan untuk petugas IGD](docs/preview/hasil.webp) |
+| **Cari IGD terdekat** | **Edukasi dan pencegahan** |
+| ![Lima IGD terdekat dalam daftar dan peta](docs/preview/faskes.webp) | ![Materi tanda stroke SeGeRa Ke RS](docs/preview/edukasi.webp) |
+| **Tanya Stroke** | **Portal Data Klinis** |
+| ![Jawaban chatbot beserta tautan sumbernya](docs/preview/tanya.webp) | ![Perbandingan batas lama dan usulan di portal](docs/preview/portal.webp) |
+
+Di HP:
+
+<p>
+  <img src="docs/preview/hp-beranda.webp" alt="Beranda di HP" width="32%">
+  <img src="docs/preview/hp-cek.webp" alt="Langkah pertama cek gejala di HP" width="32%">
+  <img src="docs/preview/hp-hasil.webp" alt="Hasil pemeriksaan di HP" width="32%">
+</p>
+
+Hasil pemeriksaan dan data portal di gambar adalah contoh, bukan data pasien.
+
 ## Fitur
 
 Halaman utama (`/`) memuat Faskes, Edukasi, dan Tanya Stroke dalam satu halaman. Pemeriksaan gejala dan
@@ -126,7 +148,7 @@ src/
 └── proxy.ts              Portal wajib login; petugas yang belum keluar selalu kembali ke portal
 ```
 
-Di luar `src/`: `public/` berisi data faskes dan model, `scripts/` berisi script data, dan
+Di luar `src/`: `public/` berisi data faskes dan model, `docs/preview/` berisi gambar README, `scripts/` berisi script data, dan
 `supabase/schema.sql` berisi skema database.
 
 ## Gaya tampilan
