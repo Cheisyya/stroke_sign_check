@@ -3,6 +3,8 @@
 Website yang memandu keluarga mengenali tanda stroke, menemukan IGD terdekat, dan belajar mencegah stroke.
 Dibuat untuk **IT Competition 2026** cabang Web Development, subtema **Perkembangan Teknologi Kesehatan**.
 
+**Demo:** <https://stroke-sign-check.vercel.app>
+
 > Stroke Sign Check adalah alat edukasi dan pemandu, **bukan alat diagnosis**.
 
 ## Tampilan
@@ -56,7 +58,7 @@ portal petugas punya halaman sendiri. Alamat lama `/faskes`, `/edukasi`, dan `/t
 Prasyarat: Node.js 20.9 atau lebih baru.
 
 ```bash
-git clone https://github.com/Cheisyya/stroke_sign_check.git
+git clone https://github.com/cheisyyavw/stroke_sign_check.git
 cd stroke_sign_check
 npm install
 cp .env.example .env.local   # lalu isi nilainya
